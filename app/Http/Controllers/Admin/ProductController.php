@@ -1,0 +1,221 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use App\Services\AdminService;
+use App\Models\Category;
+use App\Models\Product;
+use App\Models\ProductImage;
+
+class ProductController extends Controller
+{
+    public function __construct()
+    {
+        $this->adminService = new AdminService;
+    }
+
+    public function show(){
+        $products = Product::with(['category'])->orderBy('code','desc')->paginate(20);
+        return view('admin.product.list',[
+            'products' => $products,
+            'infoSearch' => ''
+        ]);
+    }
+
+    public function add(){
+        $titlePage = "Thêm sản phẩm";
+        $action = "add";
+        $categories = Category::orderBy('name','asc')->get();
+        return view('admin.product.main',[
+            'titlePage' => $titlePage,
+            'action' => $action,
+            'categories' => $categories
+        ]);
+    }
+
+    public function edit($id){
+        $titlePage = "Sửa sản phẩm";
+        $action = "edit";
+        $product = Product::with(['productImages'])->find($id);
+        $categories = Category::orderBy('name','asc')->get();
+        return view('admin.product.main',[
+            'titlePage' => $titlePage,
+            'action' => $action,
+            'product' => $product,
+            'categories' => $categories
+        ]);
+    }
+
+    public function save(Request $request){
+        $code = trim($request->code);
+        $name = trim($request->name);
+        $slug = Str::slug($name);
+        $price = (int) str_replace('.', '', $request->input('price', '0'));
+        $discount = (int) str_replace('.', '', $request->input('discount', '0'));
+        $categoryId = $request->category;
+        $content = $request->content;
+        $action = $request->action;
+        if (isset($_FILES["image"])) {
+            $image = $_FILES["image"]["name"];
+        }else{
+            $image = "";
+        }
+        $productImages = $request->file('productImage');
+        
+        if (empty($code)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Mã sản phẩm không được để trống.'
+            ]);
+        }
+        if (empty($name)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Tên sản phẩm không được để trống.'
+            ]);
+        }
+
+        if($action == "edit"){
+            $productNameExist = Product::where('slug',$slug)->where('id','<>',$request->id)->first();
+            $productCodeExist = Product::where('code',$code)->where('id','<>',$request->id)->first();
+        }else{
+            $productNameExist = Product::where('slug',$slug)->first();
+            $productCodeExist = Product::where('code',$code)->first();
+        }
+
+        if (isset($productCodeExist)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Mã sản phẩm đã tồn tại.'
+            ]);
+        }
+        
+        if (isset($productNameExist)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Tên sản phẩm đã tồn tại.'
+            ]);
+        }
+
+        if (empty($categoryId)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Danh mục sản phẩm không được để trống.'
+            ]);
+        }
+
+        if($action == "edit"){
+            $product = Product::find($request->id);
+        }else{
+            $product = new Product();
+        }
+
+        if (!empty($image)) {
+            if (app()->environment('local')) {
+                $imagePath = public_path('storage/products/' . $product->image);
+            } else {
+                $imagePath = base_path('../public_html/storage/products/' . $product->image);
+            }
+            if (file_exists($imagePath)) {
+                unlink($imagePath);
+            }
+            $messageError = $this->adminService->generateImage($_FILES["image"],'products');
+            if($messageError != ""){
+                return response()->json([
+                    'success' => false,
+                    'message' => $messageError
+                ]);
+            }
+        }else{
+            $image = $product->image;
+        }
+        
+        $product->code = $code;
+        $product->name = $name;
+        $product->slug = $slug;
+        $product->category_id = $categoryId;
+        $product->content = $content;
+        $product->image = $image;
+        $product->price = $price;
+        $product->discount = $discount;
+        $product->save();
+        
+        if(!empty($productImages)){
+            foreach ($productImages as $file) {
+                if ($file->isValid()) {
+                    $nameFile = $file->getClientOriginalName();
+                    $typeFile = $file->getClientOriginalExtension();
+                    $nameOnly = pathinfo($nameFile, PATHINFO_FILENAME);
+                    $newNameFile = time() . '_' . $nameOnly . '.' . $typeFile;
+                    if (app()->environment('local')) {
+                        $uploadDir = public_path('storage/products/');
+                    } else {
+                        $uploadDir = base_path('../public_html/storage/products/');
+                    }
+                    if (!file_exists($uploadDir)) {
+                        mkdir($uploadDir, 0777, true);
+                    }
+                    $file->move($uploadDir, $newNameFile);
+                    $fileProductImage = new ProductImage();
+                    $fileProductImage->image = $newNameFile;
+                    $fileProductImage->product_id = $product->id;
+                    $fileProductImage->save();
+                }
+            }
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => ""
+        ]);
+    }
+
+    public function delete(Request $request){
+        $product = Product::find($request->id);
+        if (app()->environment('local')) {
+            $imagePath = public_path('storage/products/' . $product->image);
+        } else {
+            $imagePath = base_path('../public_html/storage/products/' . $product->image);
+        }
+        if (file_exists($imagePath)) {
+            unlink($imagePath);
+        }
+        $product->delete();
+
+        return response()->json([
+            'success' => true
+        ]);
+    }
+
+    public function search(Request $request){
+        $infoSearch = $request->search;
+        $products = Product::with(['category'])
+        ->where('name','LIKE','%'.$infoSearch.'%')
+        ->orWhere('code','LIKE','%'.$infoSearch.'%')
+        ->orderBy('code','desc')->paginate(20);
+
+        return view('admin.product.list',[
+            'infoSearch' => $infoSearch,
+            'products' => $products
+        ]);
+    }
+
+    public function deleteProductImage(Request $request){
+        $productImage = ProductImage::find($request->id);
+        if (app()->environment('local')) {
+            $imagePath = public_path('storage/products/' . $productImage->image);
+        } else {
+            $imagePath = base_path('../public_html/storage/products/' . $productImage->image);
+        }
+        if (file_exists($imagePath)) {
+            unlink($imagePath);
+        }
+        $productImage->delete();
+        return response()->json([
+            'success' => true
+        ]);
+    }
+}

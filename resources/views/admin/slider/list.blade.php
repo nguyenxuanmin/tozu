@@ -1,4 +1,4 @@
-@extends('admin.layout.master-page')
+@extends('admin.layouts.master-page')
 
 @section('title')
     Slider
@@ -35,17 +35,17 @@
                 <tbody>
                     @if (count($sliders) == 0)
                         <tr>
-                            <td valign="middle" align="center" colspan="4">Không có dữ liệu</td>
+                            <td valign="middle" class="text-center" colspan="4">Không có dữ liệu</td>
                         </tr>
                     @endif
                     @foreach ($sliders as $key => $slider)
                         <tr>
-                            <td valign="middle" align="center">{{$key+1}}</td>
+                            <td valign="middle" class="text-center">{{$key+1}}</td>
                             <td valign="middle">
                                 <img src="@if (!empty($slider->image)){{asset('storage/sliders/' . basename($slider->image))}}@else{{asset('library/admin/default-image.png')}}@endif" alt="{{$slider->name}}" class="w-100 object-fit-cover" style="max-height: 250px;">
                             </td>
                             <td valign="middle">{{$slider->title}}</td>
-                            <td valign="middle" align="center">
+                            <td valign="middle" class="text-center">
                                 <a href="{{route('edit_slider',[$slider->id])}}" class="btn btn-outline-info" title="Sửa"><i class="fa-solid fa-pen-to-square"></i></a>
                                 <button class="btn btn-outline-danger" title="Xóa" onclick="deleteItem({{$slider->id}},'slider','{{route('delete_slider')}}');"><i class="fa-solid fa-trash"></i></button>
                             </td>
@@ -53,7 +53,7 @@
                     @endforeach
                 </tbody>
             </table>
-            {{$sliders->links('admin.layout.pagination')}}
+            {{$sliders->links('admin.layouts.pagination')}}
         </div>
     </div>
 @endsection

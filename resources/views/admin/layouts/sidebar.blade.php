@@ -12,12 +12,22 @@
         <nav class="mt-2">
             <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu" data-accordion="false">
                 <li class="nav-item">
-                    <a href="{{route('list_slider')}}" class="nav-link @if (request()->is('admin/slider*')) active @endif">
+                    <a href="{{route('list_slider')}}" class="nav-link @if (request()->is('slider*')) active @endif">
                         <p>Slider</p>
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="{{route('company')}}" class="nav-link @if (request()->is('admin/company')) active @endif">
+                    <a href="{{route('list_category')}}" class="nav-link @if (request()->is('category*')) active @endif">
+                        <p>Danh mục sản phẩm</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{route('list_product')}}" class="nav-link @if (request()->is('product*')) active @endif">
+                        <p>Sản phẩm</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{route('company')}}" class="nav-link @if (request()->is('company')) active @endif">
                         <p>Thông tin công ty</p>
                     </a>
                 </li>

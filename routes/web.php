@@ -10,30 +10,45 @@ use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\CompanyController;
 use App\Http\Controllers\Admin\SliderController;
-
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Client\HomePageController;
 
 Route::group(['middleware' => [SystemAuth::class]], function () {
     Route::group(['middleware' => [AdminAuth::class]], function () {
         Route::get('/admin', [DashboardController::class, 'index'])->name('admin');
         Route::get('/admin/logout', [AdminController::class, 'logout'])->name('logout');
         // Slider
-        Route::get('/admin/slider', [SliderController::class, 'show'])->name('list_slider');
-        Route::get('/admin/slider/add', [SliderController::class, 'add'])->name('add_slider');
-        Route::post('/admin/slider/save', [SliderController::class, 'save'])->name('save_slider');
-        Route::post('/admin/slider/delete', [SliderController::class, 'delete'])->name('delete_slider');
-        Route::get('/admin/slider/edit/{id}', [SliderController::class, 'edit'])->name('edit_slider');
+        Route::get('/slider', [SliderController::class, 'show'])->name('list_slider');
+        Route::get('/slider/add', [SliderController::class, 'add'])->name('add_slider');
+        Route::post('/slider/save', [SliderController::class, 'save'])->name('save_slider');
+        Route::post('/slider/delete', [SliderController::class, 'delete'])->name('delete_slider');
+        Route::get('/slider/edit/{id}', [SliderController::class, 'edit'])->name('edit_slider');
+        // Category
+        Route::get('/category', [CategoryController::class, 'show'])->name('list_category');
+        Route::get('/category/add', [CategoryController::class, 'add'])->name('add_category');
+        Route::post('/category/save', [CategoryController::class, 'save'])->name('save_category');
+        Route::post('/category/delete', [CategoryController::class, 'delete'])->name('delete_category');
+        Route::get('/category/edit/{id}', [CategoryController::class, 'edit'])->name('edit_category');
+        Route::get('/category/search', [CategoryController::class, 'search'])->name('search_category');
+        // Product
+        Route::get('/product', [ProductController::class, 'show'])->name('list_product');
+        Route::get('/product/add', [ProductController::class, 'add'])->name('add_product');
+        Route::post('/product/save', [ProductController::class, 'save'])->name('save_product');
+        Route::post('/product/delete', [ProductController::class, 'delete'])->name('delete_product');
+        Route::get('/product/edit/{id}', [ProductController::class, 'edit'])->name('edit_product');
+        Route::get('/product/search', [ProductController::class, 'search'])->name('search_product');
+        Route::post('/product/delete-product-image', [ProductController::class, 'deleteProductImage'])->name('delete_product_image');
         //Company
-        Route::get('/admin/company', [CompanyController::class, 'show'])->name('company');
-        Route::post('/admin/company', [CompanyController::class, 'save'])->name('save_company');
+        Route::get('/company', [CompanyController::class, 'show'])->name('company');
+        Route::post('/company', [CompanyController::class, 'save'])->name('save_company');
     });
     Route::group(['middleware' => [LoginAuth::class]], function () {
         Route::get('/admin/login', function () {return view('admin.login');})->name('login');
         Route::post('/admin/login', [AdminController::class, 'login'])->name('login');
     });
 
-    Route::get('/', function () {
-        return view('welcome');
-    });
+    Route::get('/', [HomePageController::class, 'index'])->name('index');
 });
 
 Route::group(['middleware' => [CheckSystemAuth::class]], function () {

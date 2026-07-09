@@ -17,15 +17,42 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/apexcharts@3.37.1/dist/apexcharts.css" integrity="sha256-4MX+61mt9NVvvuPjUWdUdyfZfxSB1/Rf9WtqRHgG5S0=" crossorigin="anonymous"/>
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.js"></script>
+        <style>
+            .list-image{
+                position: relative;
+                width: 100px;
+            }
+            .list-image img{
+                width: 100%;
+                height: auto;
+                border: 1px solid #ccc;
+                object-fit: cover;
+                border-radius: 5px;
+            }
+            .list-image i{
+                position: absolute;
+                top: 5px;
+                right: 5px;
+                font-size: 18px;
+                color: #fff;
+                background: red;
+                border-radius: 50%;
+                cursor: pointer;
+                width: 25px;
+                height: 25px;
+                line-height: 25px;
+                text-align: center;
+            }
+        </style>
     </head>
     <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
         <div class="app-wrapper">
-            @include('admin.layout.sidebar')
-            @include('admin.layout.menu')
+            @include('admin.layouts.sidebar')
+            @include('admin.layouts.menu')
             <main class="app-main">
                 @yield('content')
             </main>
-            @include('admin.layout.footer')
+            @include('admin.layouts.footer')
         </div>
         <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
@@ -42,6 +69,39 @@
                 if ($('#contentSummernote').length) {
                     $('#contentSummernote').summernote({
                         height: 300
+                    });
+                }
+
+                if ($('.currency-input').length) {
+                    $('.currency-input').on('input', function () {
+                        let value = $(this).val().replace(/[^0-9]/g, '');
+                        let formatted = value.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+                        $(this).val(formatted);
+                    });
+                }
+
+                if ($('#imageUploads').length) {
+                    $('#imageUploads').on('change', function (event) {
+                        const preview = $('#previewImageUploads');
+                        preview.empty();
+                        const files = event.target.files;
+                        $.each(files, function (i, file) {
+                            const reader = new FileReader();
+                            reader.onload = function (e) {
+                                const img = $('<img>')
+                                .attr('src', e.target.result)
+                                .css({
+                                    width: '100px',
+                                    height: 'auto',
+                                    margin: '5px',
+                                    border: '1px solid #ccc',
+                                    'object-fit': 'cover',
+                                    'border-radius': '5px'
+                                });
+                                preview.append(img);
+                            };
+                            reader.readAsDataURL(file);
+                        });
                     });
                 }
 
@@ -74,13 +134,6 @@
                             timerProgressBar: true,
                             didOpen: () => {
                                 Swal.showLoading();
-                                const timer = Swal.getPopup().querySelector("b");
-                                timerInterval = setInterval(() => {
-                                timer.textContent = `${Swal.getTimerLeft()}`;
-                                }, 100);
-                            },
-                            willClose: () => {
-                                clearInterval(timerInterval);
                             }
                         });
                         $.ajax({
@@ -159,29 +212,36 @@
                 });
             }
 
-            function changeStt(id,stt,url){
-                $.ajax({
-                    url: url,
-                    headers: {
-                        'X-CSRF-TOKEN': csrfToken
-                    },
-                    type: 'POST',
-                    data: {
-                        id: id,
-                        stt: stt
-                    },
-                    success: function(response) {
-                        Swal.fire({
-                            text: "Cập nhật thành công!",
-                            icon: "success",
-                            showConfirmButton: false,
-                            timer: 1500
-                        }).then((result) => {
-                            location.reload();
+            function deletePhoto(id,url) {
+                Swal.fire({
+                    text: 'Bạn có muốn xóa hình ảnh này?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Xóa',
+                    cancelButtonText: 'Huỷ bỏ'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url,
+                            headers: {
+                                'X-CSRF-TOKEN': csrfToken
+                            },
+                            type: 'POST',
+                            data: {id: id},
+                            success: function(response) {
+                                Swal.fire({
+                                    text: "Xóa thành công!",
+                                    icon: "success",
+                                    showConfirmButton: false,
+                                    timer: 1500
+                                }).then((result) => {
+                                    location.reload();
+                                });
+                            },
+                            error: function(xhr) {
+                                console.log(xhr);
+                            }
                         });
-                    },
-                    error: function(xhr) {
-                        console.log(xhr);
                     }
                 });
             }
