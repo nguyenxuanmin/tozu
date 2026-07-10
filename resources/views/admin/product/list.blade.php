@@ -47,7 +47,7 @@
                         <th scope="col">Tên sản phẩm</th>
                         <th scope="col" width="300px">Danh mục</th>
                         <th scope="col" width="150px">Giá</th>
-                        <th scope="col" width="220px" class="text-center">Hành động</th>
+                        <th scope="col" width="350px" class="text-center">Hành động</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -79,6 +79,7 @@
                             <td valign="middle">{{$product->category->name}}</td>
                             <td valign="middle">{{number_format($price, 0, ',', '.')}}</td>
                             <td valign="middle" class="text-center">
+                                <a href="{{route('product_detail',[$product->id])}}" class="btn btn-outline-success" title="Thông số kỹ thuật">Thông số kỹ thuật</a>
                                 <a href="{{route('edit_product',[$product->id])}}" class="btn btn-outline-info" title="Sửa"><i class="fa-solid fa-pen-to-square"></i></a>
                                 <button class="btn btn-outline-danger" title="Xóa" onclick="deleteItem({{$product->id}},'sản phẩm','{{route('delete_product')}}');"><i class="fa-solid fa-trash"></i></button>
                             </td>

@@ -50,7 +50,7 @@ class CompanyController extends Controller
             } else {
                 $imagePath = base_path('../public_html/storage/company/logo/' . $company->logo);
             }
-            if (file_exists($imagePath)) {
+            if (file_exists($imagePath) && is_file($imagePath)) {
                 unlink($imagePath);
             }
             $messageError = $this->adminService->generateImage($_FILES["logo"],'company/logo');
@@ -70,7 +70,7 @@ class CompanyController extends Controller
             } else {
                 $imagePath = base_path('../public_html/storage/company/favicon/' . $company->favicon);
             }
-            if (file_exists($imagePath)) {
+            if (file_exists($imagePath) && is_file($imagePath)) {
                 unlink($imagePath);
             }
             $messageError = $this->adminService->generateImage($_FILES["favicon"],'company/favicon');

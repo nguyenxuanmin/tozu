@@ -119,7 +119,7 @@ class ProductController extends Controller
             } else {
                 $imagePath = base_path('../public_html/storage/products/' . $product->image);
             }
-            if (file_exists($imagePath)) {
+            if (file_exists($imagePath) && is_file($imagePath)) {
                 unlink($imagePath);
             }
             $messageError = $this->adminService->generateImage($_FILES["image"],'products');
@@ -174,14 +174,24 @@ class ProductController extends Controller
     }
 
     public function delete(Request $request){
-        $product = Product::find($request->id);
+        $product = Product::with('productImages')->find($request->id);
         if (app()->environment('local')) {
             $imagePath = public_path('storage/products/' . $product->image);
         } else {
             $imagePath = base_path('../public_html/storage/products/' . $product->image);
         }
-        if (file_exists($imagePath)) {
+        if (file_exists($imagePath) && is_file($imagePath)) {
             unlink($imagePath);
+        }
+        foreach ($product->productImages as $item) {
+            if (app()->environment('local')) {
+                $imagePath = public_path('storage/products/' . $item->image);
+            } else {
+                $imagePath = base_path('../public_html/storage/products/' . $item->image);
+            }
+            if (file_exists($imagePath) && is_file($imagePath)) {
+                unlink($imagePath);
+            }
         }
         $product->delete();
 

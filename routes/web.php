@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\CompanyController;
 use App\Http\Controllers\Admin\SliderController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ProductDetailController;
 use App\Http\Controllers\Client\HomePageController;
 
 Route::group(['middleware' => [SystemAuth::class]], function () {
@@ -39,6 +40,10 @@ Route::group(['middleware' => [SystemAuth::class]], function () {
         Route::get('/product/edit/{id}', [ProductController::class, 'edit'])->name('edit_product');
         Route::get('/product/search', [ProductController::class, 'search'])->name('search_product');
         Route::post('/product/delete-product-image', [ProductController::class, 'deleteProductImage'])->name('delete_product_image');
+        Route::get('/product/product-detail/{id}', [ProductDetailController::class, 'show'])->name('product_detail');
+        Route::post('/product/save-product-detail', [ProductDetailController::class, 'save'])->name('save_product_detail');
+        Route::post('/product/delete-product-detail', [ProductDetailController::class, 'delete'])->name('delete_product_detail');
+        
         //Company
         Route::get('/company', [CompanyController::class, 'show'])->name('company');
         Route::post('/company', [CompanyController::class, 'save'])->name('save_company');
