@@ -17,6 +17,11 @@
                     </a>
                 </li>
                 <li class="nav-item">
+                    <a href="{{route('show_about')}}" class="nav-link @if (request()->is('about*')) active @endif">
+                        <p>Giới thiệu</p>
+                    </a>
+                </li>
+                <li class="nav-item">
                     <a href="{{route('list_category')}}" class="nav-link @if (request()->is('category*')) active @endif">
                         <p>Danh mục sản phẩm</p>
                     </a>

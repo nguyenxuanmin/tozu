@@ -22,7 +22,7 @@
     <div class="app-content">
         <div class="container-fluid">
             <div class="card card-primary card-outline mb-4">
-                <form id="submitForm" data-url-submit="{{route('save_product')}}" data-url-complete="{{route('list_product')}}">
+                <form id="submitForm" enctype="multipart/form-data" data-url-submit="{{route('save_product')}}" data-url-complete="{{route('list_product')}}">
                     <div class="card-body">
                         <div class="row">
                             <div class="col-12 col-md-6">

@@ -69,7 +69,7 @@ class SliderController extends Controller
                 } else {
                     $imagePath = base_path('../public_html/storage/sliders/' . $slider->image);
                 }
-                if (file_exists($imagePath)) {
+                if (file_exists($imagePath) && is_file($imagePath)) {
                     unlink($imagePath);
                 }
             }
@@ -80,9 +80,7 @@ class SliderController extends Controller
                     'message' => $messageError
                 ]);
             }
-        }
-
-        if (!$request->hasFile('image')) {
+        }else{
             $image = $slider->image;
         }
         

@@ -78,9 +78,32 @@ class CategoryController extends Controller
         }else{
             $category = new Category();
         }
+
+        if (!empty($image)) {
+            if($action == "edit"){
+                if (app()->environment('local')) {
+                    $imagePath = public_path('storage/categories/' . $category->image);
+                } else {
+                    $imagePath = base_path('../public_html/storage/categories/' . $category->image);
+                }
+                if (file_exists($imagePath) && is_file($imagePath)) {
+                    unlink($imagePath);
+                }
+            }
+            $messageError = $this->adminService->generateImage($_FILES["image"],'categories');
+            if($messageError != ""){
+                return response()->json([
+                    'success' => false,
+                    'message' => $messageError
+                ]);
+            }
+        }else{
+            $image = $category->image;
+        }
         
         $category->name = $name;
         $category->slug = $slug;
+        $category->image = $image;
         $category->save();
 
         return response()->json([
@@ -90,7 +113,25 @@ class CategoryController extends Controller
     }
 
     public function delete(Request $request){
-        $category = Category::find($request->id);
+        $category = Category::with('products')->find($request->id);
+        if (app()->environment('local')) {
+            $imagePath = public_path('storage/categories/' . $category->image);
+        } else {
+            $imagePath = base_path('../public_html/storage/categories/' . $category->image);
+        }
+        if (file_exists($imagePath) && is_file($imagePath)) {
+            unlink($imagePath);
+        }
+        foreach ($category->products as $item) {
+            if (app()->environment('local')) {
+                $imagePath = public_path('storage/products/' . $item->image);
+            } else {
+                $imagePath = base_path('../public_html/storage/products/' . $item->image);
+            }
+            if (file_exists($imagePath) && is_file($imagePath)) {
+                unlink($imagePath);
+            }
+        }
         $category->delete();
         return response()->json([
             'success' => true
