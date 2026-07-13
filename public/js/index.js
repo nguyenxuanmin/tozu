@@ -1,10 +1,13 @@
 $(document).ready(function() {
     const csrfToken = $('meta[name="csrf-token"]').attr('content');
+    const header = $('.header');
 
     window.onscroll = function () {
         if (window.pageYOffset > 130) {
+            header.addClass('header-fixed');
             $('#scrollToTop').fadeIn();
         } else {
+            header.removeClass('header-fixed');
             $('#scrollToTop').fadeOut();
         }
     };

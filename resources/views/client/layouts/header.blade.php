@@ -1,7 +1,7 @@
 <div class="header">
     <div class="container">
         <div class="header-top">
-            <form class="search" action="" method="post">
+            <form class="search " action="" method="post">
                 <input type="text" id="keyword" placeholder="Tìm sản phẩm..." value="" />
                 <i class="fa fa-search"></i>
             </form>
@@ -31,4 +31,49 @@
             </div>
         </div>
     </div>
+    <ul class="item-nav">
+        <li>
+            <a href="{{route('index')}}">Trang chủ</a>
+        </li>
+        <li>
+            <a href="{{route('index')}}">Giới thiệu</a>
+        </li>
+        <li>
+            <a href="{{route('index')}}">Sản phẩm</a>
+            <ul class="sub-item-nav">
+                <li>
+                    <a href="">abc</a>
+                </li>
+                <li>
+                    <a href="">abc</a>
+                </li>
+            </ul>
+        </li>
+        <li>
+            <a href="{{route('index')}}">Dự án</a>
+        </li>
+        <li>
+            <a href="{{route('index')}}">Tin tức</a>
+        </li>
+        <li>
+            <a href="{{route('index')}}">Liên hệ</a>
+        </li>
+    </ul>
+</div>
+<div id="menu-mobile">
+    <a class="item-hide-menu" href="javascript:void(0)"><i class="fa-solid fa-xmark"></i></a>
+    <div class="item-logo-mobile">
+        <a href="{{route('index')}}">
+            @if (!empty($company->logo))
+                <img src="{{asset('storage/company/logo/'.$company->logo)}}" alt="{{$company->name}}" title="Logo"/>
+            @else
+                <img src="{{asset('library/admin/AdminLTEFullLogo.png')}}" alt="Logo"  title="Logo"/>
+            @endif
+        </a>
+    </div>
+    <ul>
+        <li>
+            <a href="{{route('index')}}">Về chúng tôi</a>
+        </li>
+    </ul>
 </div>
