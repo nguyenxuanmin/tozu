@@ -17,7 +17,7 @@ use App\Http\Controllers\Admin\ProductDetailController;
 use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\PolicyController;
-use App\Http\Controllers\Client\HomePageController;
+use App\Http\Controllers\Client\StorefrontController;
 
 Route::group(['middleware' => [SystemAuth::class]], function () {
     Route::group(['middleware' => [AdminAuth::class]], function () {
@@ -80,7 +80,16 @@ Route::group(['middleware' => [SystemAuth::class]], function () {
         Route::post('/admin/login', [AdminController::class, 'login'])->name('login');
     });
 
-    Route::get('/', [HomePageController::class, 'index'])->name('index');
+    Route::get('/', [StorefrontController::class, 'home'])->name('index');
+    Route::get('/gioi-thieu', [StorefrontController::class, 'about'])->name('client.about');
+    Route::get('/san-pham', [StorefrontController::class, 'products'])->name('client.products');
+    Route::get('/san-pham/{slug}', [StorefrontController::class, 'productDetail'])->name('client.product_detail');
+    Route::get('/gio-hang', [StorefrontController::class, 'cart'])->name('client.cart');
+    Route::get('/dat-hang', [StorefrontController::class, 'checkout'])->name('client.checkout');
+    Route::get('/dat-hang/thanh-cong', [StorefrontController::class, 'orderSuccess'])->name('client.order_success');
+    Route::get('/tin-tuc', [StorefrontController::class, 'news'])->name('client.news');
+    Route::get('/tin-tuc/{slug}', [StorefrontController::class, 'articleDetail'])->name('client.article_detail');
+    Route::get('/lien-he', [StorefrontController::class, 'contact'])->name('client.contact');
 });
 
 Route::group(['middleware' => [CheckSystemAuth::class]], function () {

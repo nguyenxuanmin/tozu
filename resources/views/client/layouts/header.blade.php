@@ -1,79 +1,84 @@
-<div class="header">
-    <div class="container">
-        <div class="header-top">
-            <form class="search " action="" method="post">
-                <input type="text" id="keyword" placeholder="Tìm sản phẩm..." value="" />
-                <i class="fa fa-search"></i>
+@php
+    $brandName = $company->name ?? 'SHIGERUMIENNAM';
+    $logoPath = !empty($company?->logo)
+        ? asset('storage/company/logo/' . $company->logo)
+        : asset('template/thumbs/168x36x1/upload/photo/logo-shigeru-1251.png');
+    $cartCount = 0;
+    $navItems = [
+        ['label' => 'Trang chủ', 'route' => 'index'],
+        ['label' => 'Giới thiệu', 'route' => 'client.about'],
+        ['label' => 'Sản phẩm', 'route' => 'client.products', 'children' => [
+            ['label' => 'Chậu rửa bát Shigeru', 'url' => route('client.products', ['category' => 'chau-rua-bat-shigeru'])],
+            ['label' => 'Vòi rửa bát KVK', 'url' => route('client.products', ['category' => 'voi-rua-bat-kvk'])],
+            ['label' => 'Vòi lavabo', 'url' => route('client.products', ['category' => 'voi-lavabo'])],
+            ['label' => 'Phụ kiện tủ bếp', 'url' => route('client.products', ['category' => 'phu-kien-tu-bep'])],
+        ]],
+        ['label' => 'Tin tức', 'route' => 'client.news'],
+        ['label' => 'Liên hệ', 'route' => 'client.contact'],
+    ];
+@endphp
+
+<header class="site-header" data-site-header>
+    <div class="header-main">
+        <div class="wrap-content header-main__inner">
+            <form class="header-search" action="{{ route('client.products') }}" method="get">
+                <input type="search" name="keyword" placeholder="Tìm sản phẩm..." aria-label="Tìm sản phẩm">
+                <button type="submit" aria-label="Tìm kiếm"><i class="bi bi-search"></i></button>
             </form>
-            <div class="logo">
-                <a class="logo-head d-inline-block" href="">
-                    @if (!empty($company->logo))
-                        <img src="{{asset('storage/company/logo/'.$company->logo)}}" alt="{{$company->name}}" title="Logo"/>
-                    @else
-                        <img src="{{asset('library/admin/AdminLTEFullLogo.png')}}" alt="Logo"  title="Logo"/>
-                    @endif
+
+            <a class="header-logo" href="{{ route('index') }}" aria-label="{{ $brandName }}">
+                <img src="{{ $logoPath }}" alt="{{ $brandName }}">
+            </a>
+
+            <div class="header-actions">
+                <a class="consult-link" href="{{ route('client.contact') }}">Nhận tư vấn</a>
+                <a class="cart-summary" href="{{ route('client.cart') }}" aria-label="Giỏ hàng">
+                    <img src="{{ asset('template/assets/images/gh.png') }}" alt="">
+                    <span>Giỏ hàng của bạn <strong>{{ $cartCount }}</strong> sản phẩm</span>
                 </a>
             </div>
-            <div class="hd-right d-flex align-items-center">
-                <div class="nhantuvan">
-                    <a target="_blank" href="">
-                        Nhận tư vấn
-                    </a>
-                </div>
-                <div class="giohang-head">
-                    <a class="cart-fixed2 text-decoration-none d-flex align-items-center" href="gio-hang" title="Giỏ hàng">
-                        <img src="{{asset('library/client/gh.png')}}" alt="icon card">
-                        <div class="count-cart">
-                            Giỏ hàng của bạn <p class="d-block mb-0">" <span>0</span> " Sản phẩm</p>
-                        </div>
-                    </a>
-                </div>
-            </div>
+
+            <button class="mobile-menu-button" type="button" data-menu-open aria-label="Mở menu">
+                <i class="bi bi-list"></i>
+            </button>
         </div>
     </div>
-    <ul class="item-nav">
-        <li>
-            <a href="{{route('index')}}">Trang chủ</a>
-        </li>
-        <li>
-            <a href="{{route('index')}}">Giới thiệu</a>
-        </li>
-        <li>
-            <a href="{{route('index')}}">Sản phẩm</a>
-            <ul class="sub-item-nav">
+
+    <nav class="desktop-nav" aria-label="Điều hướng chính">
+        <ul class="wrap-content nav-list">
+            @foreach ($navItems as $item)
+                @php $isActive = request()->routeIs($item['route']) || (isset($item['children']) && request()->routeIs('client.product_detail')); @endphp
                 <li>
-                    <a href="">abc</a>
+                    <a class="{{ $isActive ? 'active' : '' }}" href="{{ route($item['route']) }}">{{ $item['label'] }}</a>
+                    @if (!empty($item['children']))
+                        <ul class="nav-dropdown">
+                            @foreach ($item['children'] as $child)
+                                <li><a href="{{ $child['url'] }}">{{ $child['label'] }}</a></li>
+                            @endforeach
+                        </ul>
+                    @endif
                 </li>
-                <li>
-                    <a href="">abc</a>
-                </li>
+            @endforeach
+        </ul>
+    </nav>
+
+    <div class="mobile-drawer" data-menu-drawer>
+        <div class="mobile-drawer__panel">
+            <button class="mobile-drawer__close" type="button" data-menu-close aria-label="Đóng menu">
+                <i class="bi bi-x-lg"></i>
+            </button>
+            <a class="mobile-drawer__logo" href="{{ route('index') }}">
+                <img src="{{ $logoPath }}" alt="{{ $brandName }}">
+            </a>
+            <form class="mobile-search" action="{{ route('client.products') }}" method="get">
+                <input type="search" name="keyword" placeholder="Tìm sản phẩm...">
+                <button type="submit"><i class="bi bi-search"></i></button>
+            </form>
+            <ul class="mobile-nav">
+                @foreach ($navItems as $item)
+                    <li><a href="{{ route($item['route']) }}">{{ $item['label'] }}</a></li>
+                @endforeach
             </ul>
-        </li>
-        <li>
-            <a href="{{route('index')}}">Dự án</a>
-        </li>
-        <li>
-            <a href="{{route('index')}}">Tin tức</a>
-        </li>
-        <li>
-            <a href="{{route('index')}}">Liên hệ</a>
-        </li>
-    </ul>
-</div>
-<div id="menu-mobile">
-    <a class="item-hide-menu" href="javascript:void(0)"><i class="fa-solid fa-xmark"></i></a>
-    <div class="item-logo-mobile">
-        <a href="{{route('index')}}">
-            @if (!empty($company->logo))
-                <img src="{{asset('storage/company/logo/'.$company->logo)}}" alt="{{$company->name}}" title="Logo"/>
-            @else
-                <img src="{{asset('library/admin/AdminLTEFullLogo.png')}}" alt="Logo"  title="Logo"/>
-            @endif
-        </a>
+        </div>
     </div>
-    <ul>
-        <li>
-            <a href="{{route('index')}}">Về chúng tôi</a>
-        </li>
-    </ul>
-</div>
+</header>
