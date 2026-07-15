@@ -3,22 +3,29 @@
 namespace App\Http\Controllers\Client;
 
 use App\Http\Controllers\Controller;
-use App\Models\Article;
+use App\Models\Slider;
+use App\Models\About;
 use App\Models\Category;
 use App\Models\Product;
-use App\Models\Slider;
+use App\Models\Article;
 use Illuminate\Http\Request;
 
 class StorefrontController extends Controller
 {
     public function home()
     {
+        $sliders = Slider::orderBy('created_at','desc')->limit(4)->get();
+        $about = About::first();
+        $categories = Category::orderBy('created_at','desc')->limit(4)->get();
+        $products = Product::with('category')->orderBy('created_at','desc')->limit(8)->get();
+        $articles = Article::orderBy('created_at','desc')->limit(3)->get();
         return view('client.pages.home', [
-            'sliders' => $this->sliders(),
-            'categories' => $this->categories(),
-            'products' => array_slice($this->getProducts(), 0, 8),
+            'sliders' => $sliders,
+            'about' => $about,
+            'categories' => $categories,
+            'products' => $products,
             'featuredProducts' => array_slice($this->getProducts(), 2, 4),
-            'articles' => array_slice($this->articles(), 0, 3),
+            'articles' => $articles,
         ]);
     }
 

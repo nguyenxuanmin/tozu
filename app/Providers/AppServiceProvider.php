@@ -5,6 +5,7 @@ namespace App\Providers;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Schema;
+use App\View\Composers\HeaderComposer;
 use App\Services\AdminService;
 use App\Models\Company;
 
@@ -37,5 +38,7 @@ class AppServiceProvider extends ServiceProvider
         View::share([
             'company' => $company
         ]);
+
+        View::composer('client.layouts.header', HeaderComposer::class);
     }
 }

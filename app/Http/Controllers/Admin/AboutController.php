@@ -19,6 +19,8 @@ class AboutController extends Controller
 
     public function save(Request $request){
         $id = $request->id;
+        $title = $request->title;
+        $description = $request->description;
         $content = $request->content;
 
         if (!empty($id)) {
@@ -27,6 +29,8 @@ class AboutController extends Controller
             $about = new About();
         }
         
+        $about->title = $title;
+        $about->description = $description;
         $about->content = $content;
         $about->save();
 

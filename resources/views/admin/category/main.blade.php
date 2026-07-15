@@ -30,13 +30,6 @@
                                     <label class="form-label">Tên danh mục sản phẩm</label>
                                     <input type="text" class="form-control" name="name" value="@if (isset($category)){{$category->name}}@endif">
                                 </div>
-                                <div class="mb-3">
-                                    <label class="form-label">Hình ảnh</label>
-                                    <input type="file" class="form-control mb-3" name="image" id="imageUpload" accept="image/*">
-                                    <div class="imageContent">
-                                        <img id="imageContent" src="@if (isset($category) && !empty($category->image)){{asset('storage/categories/' . basename($category->image))}}@else{{asset('library/admin/default-image.png')}}@endif" alt="Image preview" style="max-width: 100%; max-height: 300px;">
-                                    </div>
-                                </div>
                             </div>
                             <div class="col-12 mb-3 text-end">
                                 @if ($action == 'add')

@@ -1,18 +1,17 @@
-@php
-    $brandName = $company->name ?? 'SHIGERUMIENNAM';
-    $logoPath = !empty($company?->logo)
-        ? asset('storage/company/logo/' . $company->logo)
-        : asset('template/thumbs/168x36x1/upload/photo/logo-shigeru-1251.png');
+@php 
     $cartCount = 0;
+    $children = [];
+    foreach ($categories as $category) {
+        $children[] = [
+            'label' => $category->name,
+            'url' => route('client.products', ['category' => $category->slug]),
+        ];
+    }
     $navItems = [
         ['label' => 'Trang chủ', 'route' => 'index'],
         ['label' => 'Giới thiệu', 'route' => 'client.about'],
-        ['label' => 'Sản phẩm', 'route' => 'client.products', 'children' => [
-            ['label' => 'Chậu rửa bát Shigeru', 'url' => route('client.products', ['category' => 'chau-rua-bat-shigeru'])],
-            ['label' => 'Vòi rửa bát KVK', 'url' => route('client.products', ['category' => 'voi-rua-bat-kvk'])],
-            ['label' => 'Vòi lavabo', 'url' => route('client.products', ['category' => 'voi-lavabo'])],
-            ['label' => 'Phụ kiện tủ bếp', 'url' => route('client.products', ['category' => 'phu-kien-tu-bep'])],
-        ]],
+        ['label' => 'Sản phẩm', 'route' => 'client.products', 'children' => $children],
+        ['label' => 'Dự án', 'route' => 'client.news'],
         ['label' => 'Tin tức', 'route' => 'client.news'],
         ['label' => 'Liên hệ', 'route' => 'client.contact'],
     ];
@@ -26,15 +25,19 @@
                 <button type="submit" aria-label="Tìm kiếm"><i class="bi bi-search"></i></button>
             </form>
 
-            <a class="header-logo" href="{{ route('index') }}" aria-label="{{ $brandName }}">
-                <img src="{{ $logoPath }}" alt="{{ $brandName }}">
+            <a class="header-logo" href="{{ route('index') }}" aria-label="{{$company->name}}">
+                @if (!empty($company->logo))
+                    <img src="{{asset('storage/company/logo/'.$company->logo)}}" alt="{{$company->name}}">
+                @else
+                    <img src="{{asset('library/admin/AdminLTEFullLogo.png')}}" alt="AdminLTE Logo">
+                @endif
             </a>
 
             <div class="header-actions">
                 <a class="consult-link" href="{{ route('client.contact') }}">Nhận tư vấn</a>
                 <a class="cart-summary" href="{{ route('client.cart') }}" aria-label="Giỏ hàng">
-                    <img src="{{ asset('template/assets/images/gh.png') }}" alt="">
-                    <span>Giỏ hàng của bạn <strong>{{ $cartCount }}</strong> sản phẩm</span>
+                    <img src="{{asset('library/client/gh.png')}}" alt="Giỏ hàng">
+                    <span>Giỏ hàng của bạn<br><strong>{{ $cartCount }}</strong> sản phẩm</span>
                 </a>
             </div>
 
@@ -68,7 +71,11 @@
                 <i class="bi bi-x-lg"></i>
             </button>
             <a class="mobile-drawer__logo" href="{{ route('index') }}">
-                <img src="{{ $logoPath }}" alt="{{ $brandName }}">
+                @if (!empty($company->logo))
+                    <img src="{{asset('storage/company/logo/'.$company->logo)}}" alt="{{$company->name}}">
+                @else
+                    <img src="{{asset('library/admin/AdminLTEFullLogo.png')}}" alt="AdminLTE Logo">
+                @endif
             </a>
             <form class="mobile-search" action="{{ route('client.products') }}" method="get">
                 <input type="search" name="keyword" placeholder="Tìm sản phẩm...">

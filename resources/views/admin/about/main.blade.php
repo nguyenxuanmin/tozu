@@ -25,6 +25,14 @@
                     <div class="card-body">
                         <div class="row">
                             <div class="col-12 mb-3">
+                                <label class="form-label">Tiêu đề</label>
+                                <input type="text" class="form-control" name="title" value="@if (isset($about)){{$about->title}}@endif">
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label class="form-label">Mô tả</label>
+                                <textarea class="form-control" name="description" rows="4" maxlength="255">@if (isset($about)){{$about->description}}@endif</textarea>
+                            </div>
+                            <div class="col-12 mb-3">
                                 <label class="form-label">Nội dung</label>
                                 <textarea name="content" id="contentSummernote">@if (isset($about)){{$about->content}}@endif</textarea>
                             </div>

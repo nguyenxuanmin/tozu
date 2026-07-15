@@ -1,9 +1,8 @@
 <article class="article-card">
     <a class="article-card__image" href="{{ route('client.article_detail', $article['slug']) }}">
-        <img src="{{ $article['image'] }}" alt="{{ $article['title'] }}">
+        <img src="{{asset('storage/articles/' . basename($article['image']))}}" alt="{{ $article['title'] }}">
     </a>
     <div class="article-card__body">
-        <time>{{ $article['date'] }}</time>
         <h3><a href="{{ route('client.article_detail', $article['slug']) }}">{{ $article['title'] }}</a></h3>
         <p>{{ $article['description'] }}</p>
     </div>
