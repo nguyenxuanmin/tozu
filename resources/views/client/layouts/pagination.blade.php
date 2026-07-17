@@ -1,7 +1,7 @@
 @if ($paginator->hasPages())
-    <div class="pagination">
+    <nav class="pagination-clean" aria-label="Phân trang">
         @if (!$paginator->onFirstPage())
-            <a href="{{$elements[0][1]}}"><i class="fa-solid fa-angles-left"></i></a>
+            <a href="{{$elements[0][1]}}" aria-label="Trang trước"><i class="bi bi-chevron-left"></i></a>
         @endif
         @foreach ($elements as $element)
             @if (is_array($element))
@@ -30,7 +30,7 @@
             @endif
         @endforeach
         @if ($paginator->hasMorePages())
-            <a href="{{$elements[0][count($elements[0])]}}"><i class="fa-solid fa-angles-right"></i></a>
+            <a href="{{$elements[0][count($elements[0])]}}" aria-label="Trang tiếp theo"><i class="bi bi-chevron-right"></i></a>
         @endif
-    </div>
+    </nav>
 @endif

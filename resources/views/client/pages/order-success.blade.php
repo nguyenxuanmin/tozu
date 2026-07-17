@@ -5,7 +5,6 @@
 @section('content')
     @include('client.partials.page-hero', [
         'title' => 'Đặt hàng thành công',
-        'description' => 'Đơn hàng đã được ghi nhận. Email thông báo sẽ được tích hợp ở bước backend tiếp theo.',
     ])
 
     <section class="section-space">

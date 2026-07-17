@@ -39,6 +39,8 @@ class AppServiceProvider extends ServiceProvider
             'company' => $company
         ]);
 
-        View::composer('client.layouts.header', HeaderComposer::class);
+        View::composer([
+            'client.layouts.header',
+        ], HeaderComposer::class);
     }
 }

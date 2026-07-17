@@ -72,21 +72,23 @@
             </div>
         </section>
     @endif
-
-    <section class="featured-band section-space">
-        <div class="wrap-content featured-layout">
-            <div class="featured-copy">
-                <p class="section-eyebrow">Sản phẩm nổi bật</p>
-                <h2>Những lựa chọn hợp với công trình cần độ bền và thẩm mỹ.</h2>
-                <p>Bố cục giữ tinh thần template gốc nhưng giảm nhiễu, giúp người xem quét nhanh thông tin và đi tới chi tiết sản phẩm dễ hơn.</p>
+    
+    @if (count($projects))
+        <section class="featured-band section-space">
+            <div class="wrap-content featured-layout">
+                <div class="featured-copy">
+                    <p class="section-eyebrow">Dự án tiêu biểu</p>
+                    <h2>Những công trình được tạo nên từ sự bền vững, tinh tế và đúng nhu cầu sử dụng.</h2>
+                    <p>Mỗi dự án mang đến giải pháp thiết kế hài hòa giữa thẩm mỹ, độ bền và trải nghiệm sử dụng lâu dài cho không gian sống và làm việc.</p>
+                </div>
+                <div class="featured-projects">
+                    @foreach ($projects as $project)
+                        @include('client.partials.project-card', ['project' => $project])
+                    @endforeach
+                </div>
             </div>
-            <div class="featured-products">
-                @foreach ($featuredProducts as $product)
-                    @include('client.partials.product-card', ['product' => $product])
-                @endforeach
-            </div>
-        </div>
-    </section>
+        </section>
+    @endif
 
     @if (count($articles))
         <section class="section-space">

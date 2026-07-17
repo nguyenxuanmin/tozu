@@ -11,7 +11,7 @@
         ['label' => 'Trang chủ', 'route' => 'index'],
         ['label' => 'Giới thiệu', 'route' => 'client.about'],
         ['label' => 'Sản phẩm', 'route' => 'client.products', 'children' => $children],
-        ['label' => 'Dự án', 'route' => 'client.news'],
+        ['label' => 'Dự án', 'route' => 'client.projects'],
         ['label' => 'Tin tức', 'route' => 'client.news'],
         ['label' => 'Liên hệ', 'route' => 'client.contact'],
     ];
@@ -37,7 +37,7 @@
                 <a class="consult-link" href="{{ route('client.contact') }}">Nhận tư vấn</a>
                 <a class="cart-summary" href="{{ route('client.cart') }}" aria-label="Giỏ hàng">
                     <img src="{{asset('library/client/gh.png')}}" alt="Giỏ hàng">
-                    <span>Giỏ hàng của bạn<br><strong>{{ $cartCount }}</strong> sản phẩm</span>
+                    <span>Giỏ hàng của bạn<br><strong data-cart-count>{{ $cartCount }}</strong> sản phẩm</span>
                 </a>
             </div>
 

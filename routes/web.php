@@ -87,6 +87,9 @@ Route::group(['middleware' => [SystemAuth::class]], function () {
     Route::get('/gio-hang', [StorefrontController::class, 'cart'])->name('client.cart');
     Route::get('/dat-hang', [StorefrontController::class, 'checkout'])->name('client.checkout');
     Route::get('/dat-hang/thanh-cong', [StorefrontController::class, 'orderSuccess'])->name('client.order_success');
+    Route::post('/dat-hang', [StorefrontController::class, 'processOrder'])->name('client.process_order');
+    Route::get('/du-an', [StorefrontController::class, 'projects'])->name('client.projects');
+    Route::get('/du-an/{slug}', [StorefrontController::class, 'projectDetail'])->name('client.project_detail');
     Route::get('/tin-tuc', [StorefrontController::class, 'news'])->name('client.news');
     Route::get('/tin-tuc/{slug}', [StorefrontController::class, 'articleDetail'])->name('client.article_detail');
     Route::get('/lien-he', [StorefrontController::class, 'contact'])->name('client.contact');
