@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('email')->nullable();
             $table->foreignId('product_id')->constrained()->onDelete('cascade');
             $table->text('note')->nullable();
+            $table->boolean('isRead')->default(0);
             $table->timestamps();
         });
     }

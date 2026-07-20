@@ -32,6 +32,11 @@
                     </a>
                 </li>
                 <li class="nav-item">
+                    <a href="{{route('list_order')}}" class="nav-link @if (request()->is('order*')) active @endif">
+                        <p>Đơn hàng</p>
+                    </a>
+                </li>
+                <li class="nav-item">
                     <a href="{{route('list_project')}}" class="nav-link @if (request()->is('project*')) active @endif">
                         <p>Dự án</p>
                     </a>
@@ -44,6 +49,11 @@
                 <li class="nav-item">
                     <a href="{{route('list_policy')}}" class="nav-link @if (request()->is('policy*')) active @endif">
                         <p>Chính sách</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{route('list_contact')}}" class="nav-link @if (request()->is('contact*')) active @endif">
+                        <p>Liên hệ</p>
                     </a>
                 </li>
                 <li class="nav-item">

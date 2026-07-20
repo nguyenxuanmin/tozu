@@ -41,6 +41,7 @@ class AppServiceProvider extends ServiceProvider
 
         View::composer([
             'client.layouts.header',
+            'client.layouts.footer',
         ], HeaderComposer::class);
     }
 }

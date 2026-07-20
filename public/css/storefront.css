@@ -1341,7 +1341,7 @@ main {
 
 .footer-grid {
     display: grid;
-    grid-template-columns: 1.4fr 0.8fr 0.9fr 1fr;
+    grid-template-columns: 1.4fr 0.8fr 0.9fr;
     gap: 34px;
 }
 

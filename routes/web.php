@@ -17,6 +17,8 @@ use App\Http\Controllers\Admin\ProductDetailController;
 use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\PolicyController;
+use App\Http\Controllers\Admin\ContactController;
+use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Client\StorefrontController;
 
 Route::group(['middleware' => [SystemAuth::class]], function () {
@@ -71,6 +73,15 @@ Route::group(['middleware' => [SystemAuth::class]], function () {
         Route::post('/policy/delete', [PolicyController::class, 'delete'])->name('delete_policy');
         Route::get('/policy/edit/{id}', [PolicyController::class, 'edit'])->name('edit_policy');
         Route::get('/policy/search', [PolicyController::class, 'search'])->name('search_policy');
+        // Liên hệ
+        Route::get('/contact', [ContactController::class, 'show'])->name('list_contact');
+        Route::get('/contact/view/{id}', [ContactController::class, 'view'])->name('view_contact');
+        Route::post('/contact/delete', [ContactController::class, 'delete'])->name('delete_contact');
+        Route::get('/contact/search', [ContactController::class, 'search'])->name('search_contact');
+        // Đơn hàng
+        Route::get('/order', [OrderController::class, 'show'])->name('list_order');
+        Route::get('/order/view/{id}', [OrderController::class, 'view'])->name('view_order');
+        Route::get('/order/search', [OrderController::class, 'search'])->name('search_order');
         // Company
         Route::get('/company', [CompanyController::class, 'show'])->name('company');
         Route::post('/company', [CompanyController::class, 'save'])->name('save_company');
@@ -94,6 +105,7 @@ Route::group(['middleware' => [SystemAuth::class]], function () {
     Route::get('/tin-tuc/{slug}', [StorefrontController::class, 'articleDetail'])->name('client.article_detail');
     Route::get('/lien-he', [StorefrontController::class, 'contact'])->name('client.contact');
     Route::post('/lien-he', [StorefrontController::class, 'processContact'])->name('client.process_contact');
+    Route::get('/chinh-sach/{slug}', [StorefrontController::class, 'policyDetail'])->name('client.policy_detail');
 });
 
 Route::group(['middleware' => [CheckSystemAuth::class]], function () {

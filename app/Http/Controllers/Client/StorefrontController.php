@@ -15,6 +15,7 @@ use App\Models\Article;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Contact;
+use App\Models\Policy;
 
 class StorefrontController extends Controller
 {
@@ -285,6 +286,15 @@ class StorefrontController extends Controller
         return response()->json([
             'success' => true,
             'message' => ""
+        ]);
+    }
+
+    public function policyDetail(string $slug)
+    {
+        $policy = Policy::where('slug',$slug)->firstOrFail();
+
+        return view('client.pages.policy-detail', [
+            'policy' => $policy
         ]);
     }
 }
