@@ -50,7 +50,12 @@
     <nav class="desktop-nav" aria-label="Điều hướng chính">
         <ul class="wrap-content nav-list">
             @foreach ($navItems as $item)
-                @php $isActive = request()->routeIs($item['route']) || (isset($item['children']) && request()->routeIs('client.product_detail')); @endphp
+                @php
+                    $isActive = request()->routeIs($item['route'])
+                        || (isset($item['children']) && request()->routeIs('client.product_detail'))
+                        || ($item['route'] === 'client.projects' && request()->routeIs('client.project_detail'))
+                        || ($item['route'] === 'client.news' && request()->routeIs('client.article_detail'));
+                @endphp
                 <li>
                     <a class="{{ $isActive ? 'active' : '' }}" href="{{ route($item['route']) }}">{{ $item['label'] }}</a>
                     @if (!empty($item['children']))
@@ -83,7 +88,23 @@
             </form>
             <ul class="mobile-nav">
                 @foreach ($navItems as $item)
-                    <li><a href="{{ route($item['route']) }}">{{ $item['label'] }}</a></li>
+                    <li class="mobile-nav__item">
+                        <div class="mobile-nav__link-row">
+                            <a href="{{ route($item['route']) }}">{{ $item['label'] }}</a>
+                            @if (!empty($item['children']))
+                                <button type="button" class="mobile-nav__toggle" data-mobile-submenu-toggle aria-expanded="false" aria-label="Mở {{ $item['label'] }}">
+                                    <i class="bi bi-chevron-down"></i>
+                                </button>
+                            @endif
+                        </div>
+                        @if (!empty($item['children']))
+                            <ul class="mobile-nav__children">
+                                @foreach ($item['children'] as $child)
+                                    <li><a href="{{ $child['url'] }}">{{ $child['label'] }}</a></li>
+                                @endforeach
+                            </ul>
+                        @endif
+                    </li>
                 @endforeach
             </ul>
         </div>

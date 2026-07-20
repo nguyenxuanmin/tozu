@@ -70,7 +70,19 @@
                             data-product-discount="{{ $product['discount'] ?? 0 }}">
                             <i class="bi bi-bag-plus"></i> Thêm vào giỏ
                         </button>
-                        <a href="{{ route('client.checkout') }}"><i class="bi bi-cart-check"></i> Mua ngay</a>
+                        <button
+                            type="button"
+                            data-buy-now
+                            data-checkout-url="{{ route('client.checkout') }}"
+                            data-product-id="{{ $product['id'] ?? '' }}"
+                            data-product-slug="{{ $product['slug'] }}"
+                            data-product-name="{{ $product['name'] }}"
+                            data-product-code="{{ $product['code'] ?? '' }}"
+                            data-product-image="{{ asset('storage/products/' . basename($product['image'])) }}"
+                            data-product-price="{{ $product['price'] ?? 0 }}"
+                            data-product-discount="{{ $product['discount'] ?? 0 }}">
+                            <i class="bi bi-cart-check"></i> Mua ngay
+                        </button>
                     </div>
                 @endif
             </div>

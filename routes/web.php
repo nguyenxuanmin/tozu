@@ -93,6 +93,7 @@ Route::group(['middleware' => [SystemAuth::class]], function () {
     Route::get('/tin-tuc', [StorefrontController::class, 'news'])->name('client.news');
     Route::get('/tin-tuc/{slug}', [StorefrontController::class, 'articleDetail'])->name('client.article_detail');
     Route::get('/lien-he', [StorefrontController::class, 'contact'])->name('client.contact');
+    Route::post('/lien-he', [StorefrontController::class, 'processContact'])->name('client.process_contact');
 });
 
 Route::group(['middleware' => [CheckSystemAuth::class]], function () {

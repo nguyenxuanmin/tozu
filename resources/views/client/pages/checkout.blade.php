@@ -16,6 +16,7 @@
         <div class="wrap-content checkout-layout">
             <form id="checkoutForm" class="checkout-form" data-url-submit="{{route('client.process_order')}}" data-url-complete="{{route('client.order_success')}}">
                 <input type="hidden" name="cart_items" value="" data-cart-items-input>
+                <input type="hidden" name="total" value="" data-total-input>
                 <h2>Thông tin nhận hàng</h2>
                 <div class="form-grid">
                     <label>Họ và tên<input type="text" name="name"></label>
@@ -68,6 +69,7 @@
                 success: function(response) {
                     setTimeout(function() {
                         if (response.success == true) {
+                            localStorage.removeItem('client_cart');
                             Swal.fire({
                                 text: "Thành công!",
                                 icon: "success",

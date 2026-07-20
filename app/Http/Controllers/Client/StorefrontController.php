@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Client;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Models\Slider;
@@ -13,6 +14,7 @@ use App\Models\Project;
 use App\Models\Article;
 use App\Models\Order;
 use App\Models\OrderItem;
+use App\Models\Contact;
 
 class StorefrontController extends Controller
 {
@@ -70,10 +72,10 @@ class StorefrontController extends Controller
                 $productsQuery->orderBy('created_at', 'desc');
                 break;
             case 'price-up':
-                $productsQuery->orderByRaw('CASE WHEN discount > 0 AND discount < price THEN discount ELSE price END ASC');
+                $productsQuery->orderByRaw('CASE WHEN discount > 0 AND discount < price THEN discount ELSE price END DESC');
                 break;
             case 'price-down':
-                $productsQuery->orderByRaw('CASE WHEN discount > 0 AND discount < price THEN discount ELSE price END DESC');
+                $productsQuery->orderByRaw('CASE WHEN discount > 0 AND discount < price THEN discount ELSE price END ASC');
                 break;
             default:
                 $productsQuery->orderBy('name', 'asc');
@@ -127,6 +129,63 @@ class StorefrontController extends Controller
         $city = $request->city;
         $address = $request->address;
         $note = $request->note;
+        $total = $request->total;
+        $cart_items = json_decode($request->cart_items);
+
+        if (empty($name)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Họ và tên không được để trống.'
+            ]);
+        }
+        
+        if (empty($phone)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Số điện thoại không được để trống.'
+            ]);
+        }else{
+            $validator = Validator::make($request->all(), [
+                'phone' => [
+                    'regex:/^(0|\+84)(3|5|7|8|9)[0-9]{8}$/'
+                ]
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Số điện thoại không đúng định dạng.'
+                ]);
+            }
+        }
+
+        if (empty($address)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Địa chỉ không được để trống.'
+            ]);
+        }
+
+        $order = new Order();
+        $order->code = $code;
+        $order->total = $total;
+        $order->receiver_name = $name;
+        $order->receiver_phone = $phone;
+        $order->receiver_email = $email;
+        $order->receiver_city = $city;
+        $order->receiver_address = $address;
+        $order->note = $note;
+        $order->save();
+
+        foreach ($cart_items as $cart_item) {
+            $orderItem = new OrderItem();
+            $orderItem->quantity = $cart_item->quantity;
+            $orderItem->price = $cart_item->price;
+            $orderItem->subtotal = ($cart_item->quantity*$cart_item->price);
+            $orderItem->product_id = $cart_item->id;
+            $orderItem->order_id = $order->id;
+            $orderItem->save();
+        }
         
         return response()->json([
             'success' => true,
@@ -174,6 +233,58 @@ class StorefrontController extends Controller
 
     public function contact()
     {
-        return view('client.pages.contact');
+        $products = Product::orderBy('name','asc')->get();
+        return view('client.pages.contact',[
+            'products' => $products
+        ]);
+    }
+
+    public function processContact(Request $request)
+    { 
+        $name = $request->name;
+        $phone = $request->phone;
+        $email = $request->email;
+        $productId = $request->product;
+        $note = $request->note;
+
+        if (empty($name)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Họ và tên không được để trống.'
+            ]);
+        }
+        
+        if (empty($phone)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Số điện thoại không được để trống.'
+            ]);
+        }else{
+            $validator = Validator::make($request->all(), [
+                'phone' => [
+                    'regex:/^(0|\+84)(3|5|7|8|9)[0-9]{8}$/'
+                ]
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Số điện thoại không đúng định dạng.'
+                ]);
+            }
+        }
+
+        $contact = new Contact();
+        $contact->name = $name;
+        $contact->phone = $phone;
+        $contact->email = $email;
+        $contact->product_id = $productId;
+        $contact->note = $note;
+        $contact->save();
+        
+        return response()->json([
+            'success' => true,
+            'message' => ""
+        ]);
     }
 }

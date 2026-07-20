@@ -23,7 +23,6 @@ class CompanyController extends Controller
         $address = $request->address;
         $hotline = $request->hotline;
         $email = $request->email;
-        $map = $request->map;
         if (isset($_FILES["logo"])) {
             $logo = $_FILES["logo"]["name"];
         }else{
@@ -46,7 +45,7 @@ class CompanyController extends Controller
 
         if (!empty($logo)) {
             if (app()->environment('local')) {
-                $imagePath = public_path('storage/company/logo/' . $company->image);
+                $imagePath = public_path('storage/company/logo/' . $company->logo);
             } else {
                 $imagePath = base_path('../public_html/storage/company/logo/' . $company->logo);
             }
@@ -88,7 +87,6 @@ class CompanyController extends Controller
         $company->address = $address;
         $company->hotline = $hotline;
         $company->email = $email;
-        $company->map = $map;
         $company->logo = $logo;
         $company->favicon = $favicon;
         $company->save();

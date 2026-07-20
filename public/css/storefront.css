@@ -306,6 +306,7 @@ main {
 .product-summary__actions button,
 .product-summary__actions a,
 .checkout-form button,
+.contact-form button,
 .order-summary a,
 .success-box a,
 .footer-form button {
@@ -328,6 +329,7 @@ main {
 .product-summary__actions button:hover,
 .product-summary__actions a:hover,
 .checkout-form button:hover,
+.contact-form button:hover,
 .order-summary a:hover,
 .success-box a:hover,
 .footer-form button:hover {
@@ -421,7 +423,8 @@ main {
     position: fixed;
     inset: 0;
     z-index: 100;
-    background: rgba(0, 0, 0, 0.45);
+    background: rgba(6, 5, 4, 0.72);
+    backdrop-filter: blur(4px);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.2s ease;
@@ -433,10 +436,14 @@ main {
 }
 
 .mobile-drawer__panel {
-    width: min(360px, 86vw);
-    min-height: 100%;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100vh;
     padding: 28px;
-    background: #151310;
+    box-sizing: border-box;
+    overflow-y: auto;
+    background: linear-gradient(180deg, #151310 0%, #0f0d0c 100%);
     transform: translateX(-100%);
     transition: transform 0.25s ease;
 }
@@ -464,10 +471,74 @@ main {
     list-style: none;
 }
 
-.mobile-nav a {
+.mobile-nav__item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.mobile-nav__link-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.mobile-nav__link-row a {
+    flex: 1;
     display: block;
     padding: 13px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.mobile-nav__toggle {
+    width: 34px;
+    height: 34px;
+    line-height: 32px;
+    border: 0;
+    border-radius: 50%;
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.mobile-nav__toggle:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.mobile-nav__toggle i {
+    transition: transform 0.2s ease;
+}
+
+.mobile-nav__item.is-open .mobile-nav__toggle i {
+    transform: rotate(180deg);
+}
+
+.mobile-nav__children {
+    max-height: 0;
+    margin: 0 0 0 12px;
+    padding: 0;
+    overflow: hidden;
+    list-style: none;
+    opacity: 0;
+    transition: max-height 0.25s ease, opacity 0.2s ease, margin 0.25s ease;
+}
+
+.mobile-nav__item.is-open .mobile-nav__children {
+    max-height: 100%;
+    opacity: 1;
+}
+
+.mobile-nav__children a {
+    display: block;
+    padding: 9px 0;
+    color: rgba(255, 255, 255, 0.82);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 14px;
+}
+
+.mobile-nav__children a:hover {
+    color: var(--gold);
 }
 
 .hero-slider {
@@ -732,6 +803,7 @@ main {
 
 .catalog-layout,
 .checkout-layout,
+.contact-layout,
 .cart-layout,
 .article-detail-layout {
     display: grid;
@@ -788,6 +860,9 @@ main {
 .catalog-toolbar button,
 .checkout-form input,
 .checkout-form textarea,
+.contact-form input,
+.contact-form select,
+.contact-form textarea,
 .footer-form input,
 .inline-consult-form input {
     width: 100%;
@@ -1018,6 +1093,7 @@ main {
 .product-summary__actions button,
 .product-summary__actions a,
 .checkout-form button,
+.contact-form button,
 .order-summary a,
 .success-box a {
     display: inline-flex;
@@ -1070,6 +1146,7 @@ main {
 
 .cart-layout,
 .checkout-layout,
+.contact-layout,
 .article-detail-layout {
     grid-template-columns: 1fr 360px;
 }
@@ -1128,11 +1205,13 @@ main {
     margin-top: 20px;
 }
 
+.contact-form,
 .checkout-form {
     border: 1px solid var(--line);
     padding: 28px;
 }
 
+.contact-form h2,
 .checkout-form h2 {
     margin: 0 0 18px;
     font-size: 24px;
@@ -1143,7 +1222,7 @@ main {
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
 }
-
+.contact-form label,
 .checkout-form label {
     display: grid;
     gap: 8px;
@@ -1446,6 +1525,7 @@ main {
     .catalog-layout,
     .cart-layout,
     .checkout-layout,
+    .contact-layout,
     .article-detail-layout {
         grid-template-columns: 1fr;
     }

@@ -41,10 +41,6 @@
                                     <label for="email" class="form-label">Email</label>
                                     <input type="text" class="form-control" name="email" value="{{$company->email}}">
                                 </div>
-                                <div class="mb-3">
-                                    <label for="map" class="form-label">Bản đồ</label>
-                                    <input type="text" class="form-control" name="map" value="{{$company->map}}">
-                                </div>
                             </div>
                             <div class="col-12 col-md-6">
                                 <div class="mb-3">
@@ -64,6 +60,7 @@
                             </div>
                             <div class="col-12 mb-3 text-end">
                                 <button class="btn btn-primary">Lưu</button>
+                                <input type="hidden" name="id" value="{{$company->id}}">
                             </div>
                         </div>
                     </div>
