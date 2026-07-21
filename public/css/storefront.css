@@ -787,7 +787,7 @@ main {
     color: var(--white);
     background:
         linear-gradient(90deg, rgba(20, 14, 10, 0.88), rgba(20, 14, 10, 0.45)),
-        url("../library/client/wallpaper-1-5282.jpg") center/cover;
+        url("../library/client/bg_breadcrumb.jpg") center/cover;
 }
 
 .page-hero p,

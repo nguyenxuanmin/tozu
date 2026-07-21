@@ -13,5 +13,10 @@
                 @include('client.partials.article-card', ['article' => $article])
             @endforeach
         </div>
+        @if ($articles->hasPages())
+            <div class="catalog-pagination">
+                {{ $articles->links('client.layouts.pagination') }}
+            </div>
+        @endif
     </section>
 @endsection

@@ -34,7 +34,7 @@
             </a>
 
             <div class="header-actions">
-                <a class="consult-link" href="{{ route('client.contact') }}">Nhận tư vấn</a>
+                <a class="consult-link" href="https://zalo.me/{{$company->hotline}}" target="_blank">Nhận tư vấn</a>
                 <a class="cart-summary" href="{{ route('client.cart') }}" aria-label="Giỏ hàng">
                     <img src="{{asset('library/client/gh.png')}}" alt="Giỏ hàng">
                     <span>Giỏ hàng của bạn<br><strong data-cart-count>{{ $cartCount }}</strong> sản phẩm</span>
