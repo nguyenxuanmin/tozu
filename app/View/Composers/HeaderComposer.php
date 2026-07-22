@@ -5,7 +5,7 @@ namespace App\View\Composers;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Schema;
 use App\Models\Category;
-use App\Models\policy;
+use App\Models\Policy;
 
 class HeaderComposer
 {
