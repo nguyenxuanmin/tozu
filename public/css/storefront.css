@@ -81,7 +81,7 @@ main {
 
 .section-eyebrow {
     margin: 0 0 10px;
-    color: var(--brand-red);
+    color: #a62721;
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 0;
@@ -612,7 +612,7 @@ main {
 
 .category-strip {
     padding: 22px 0;
-    background: #191614;
+    background: #0094D9;
     color: var(--white);
 }
 
@@ -630,6 +630,12 @@ main {
     padding: 18px;
     border: 1px solid rgba(255, 255, 255, 0.16);
     background: rgba(255, 255, 255, 0.04);
+    transition: 0.2s ease-in-out;
+}
+
+.category-grid a:hover{
+    background: #DC3545;
+    transition: 0.2s ease-in-out;
 }
 
 .product-grid {
@@ -727,7 +733,7 @@ main {
 }
 
 .featured-band {
-    background: #171411;
+    background: #0094D9;
     color: var(--white);
 }
 
@@ -1359,7 +1365,8 @@ main {
 }
 
 .site-footer {
-    background: #171411;
+    border-top: 4px solid #DC3545;
+    background: #0094D9;
     color: var(--white);
 }
 
@@ -1375,7 +1382,7 @@ main {
 
 .footer-grid h2 {
     margin: 0 0 16px;
-    color: var(--gold);
+    color: var(--ink);
     font-size: 20px;
     text-transform: uppercase;
 }
@@ -1384,7 +1391,7 @@ main {
 .footer-links a,
 .footer-contact span,
 .footer-note {
-    color: rgba(255, 255, 255, 0.72);
+    color: rgba(255, 255, 255, 0.9);
 }
 
 .footer-contact,
@@ -1405,7 +1412,7 @@ main {
 }
 
 .footer-links a:hover {
-    color: var(--gold);
+    color: #DC3545;
 }
 
 .footer-form {

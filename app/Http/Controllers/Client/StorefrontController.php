@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
+use App\Models\Company;
 use App\Models\Slider;
 use App\Models\About;
 use App\Models\Category;
@@ -19,6 +20,15 @@ use App\Models\Subscriber;
 
 class StorefrontController extends Controller
 {
+    public function __construct()
+    {
+        $company = Company::first();
+        $about = About::first();
+        $this->titleSeo = $company->name;
+        $this->descSeo = $about->description;
+        $this->imageSeo = asset('storage/company/logo/' . $company->logo);
+    }
+
     public function home()
     {
         $sliders = Slider::orderBy('created_at','desc')->limit(4)->get();
@@ -33,7 +43,10 @@ class StorefrontController extends Controller
             'categories' => $categories,
             'products' => $products,
             'projects' => $projects,
-            'articles' => $articles
+            'articles' => $articles,
+            'titleSeo' => $this->titleSeo . ' | Trang chủ',
+            'descSeo' => $this->descSeo,
+            'imageSeo' => $this->imageSeo,
         ]);
     }
 
@@ -41,7 +54,10 @@ class StorefrontController extends Controller
     {
         $about = About::first();
         return view('client.pages.about',[
-            'about' => $about
+            'about' => $about,
+            'titleSeo' => $this->titleSeo . ' | Giới thiệu',
+            'descSeo' => $this->descSeo,
+            'imageSeo' => $this->imageSeo,
         ]);
     }
 
@@ -91,7 +107,10 @@ class StorefrontController extends Controller
             'keyword' => $keyword,
             'activeCategory' => $category,
             'sort' => $sort,
-            'title' => $title
+            'title' => $title,
+            'titleSeo' => $this->titleSeo . ' | ' . $title,
+            'descSeo' => $this->descSeo,
+            'imageSeo' => $this->imageSeo,
         ]);
     }
 
@@ -101,26 +120,48 @@ class StorefrontController extends Controller
             ->where('slug','<>',$slug)
             ->orderBy('name','asc')->limit(4)->get();
         $product = Product::with('category','productDetails','productImages')->where('slug',$slug)->firstOrFail();
+        $descProduct= Str::limit(
+            preg_replace('/\s+/', ' ', strip_tags($product->content)),
+            160
+        );
+        if (!empty($descProduct)) {
+            $this->descSeo = $descProduct;
+        }
 
         return view('client.pages.product-detail', [
             'product' => $product,
             'relatedProducts' => $products,
+            'titleSeo' => $product->name,
+            'descSeo' => $this->descSeo,
+            'imageSeo' => asset('storage/products/' . basename($product->image)),
         ]);
     }
 
     public function cart()
     {
-        return view('client.pages.cart');
+        return view('client.pages.cart',[
+            'titleSeo' => $this->titleSeo . ' | Giỏ hàng',
+            'descSeo' => $this->descSeo,
+            'imageSeo' => $this->imageSeo,
+        ]);
     }
 
     public function checkout()
     {
-        return view('client.pages.checkout');
+        return view('client.pages.checkout', [
+            'titleSeo' => $this->titleSeo . ' | Đặt hàng',
+            'descSeo' => $this->descSeo,
+            'imageSeo' => $this->imageSeo,
+        ]);
     }
 
     public function orderSuccess()
     {
-        return view('client.pages.order-success');
+        return view('client.pages.order-success',[
+            'titleSeo' => $this->titleSeo . ' | Đặt hàng thành công',
+            'descSeo' => $this->descSeo,
+            'imageSeo' => $this->imageSeo,
+        ]);
     }
 
     public function processOrder(Request $request)
@@ -201,6 +242,9 @@ class StorefrontController extends Controller
         $articles = Article::orderBy('created_at','desc')->paginate(12);
         return view('client.pages.news', [
             'articles' => $articles,
+            'titleSeo' => $this->titleSeo . ' | Tin tức',
+            'descSeo' => $this->descSeo,
+            'imageSeo' => $this->imageSeo,
         ]);
     }
 
@@ -208,10 +252,20 @@ class StorefrontController extends Controller
     {
         $articles = Article::where('slug','<>',$slug)->orderBy('created_at','desc')->limit(6)->get();
         $article = Article::where('slug',$slug)->firstOrFail();
+        $descArticle= Str::limit(
+            preg_replace('/\s+/', ' ', strip_tags($article->description)),
+            160
+        );
+        if (!empty($descArticle)) {
+            $this->descSeo = $descArticle;
+        }
 
         return view('client.pages.article-detail', [
             'article' => $article,
             'relatedArticles' => $articles,
+            'titleSeo' =>$article->title,
+            'descSeo' => $this->descSeo,
+            'imageSeo' => asset('storage/articles/' . basename($article->image)),
         ]);
     }
 
@@ -220,6 +274,9 @@ class StorefrontController extends Controller
         $projects = Project::orderBy('created_at','desc')->paginate(12);
         return view('client.pages.projects',[
             'projects' => $projects,
+            'titleSeo' => $this->titleSeo . ' | Dự án',
+            'descSeo' => $this->descSeo,
+            'imageSeo' => $this->imageSeo,
         ]);
     }
 
@@ -227,10 +284,20 @@ class StorefrontController extends Controller
     {
         $projects = Project::where('slug','<>',$slug)->orderBy('created_at','desc')->limit(6)->get();
         $project = Project::where('slug',$slug)->firstOrFail();
+        $descProject= Str::limit(
+            preg_replace('/\s+/', ' ', strip_tags($project->description)),
+            160
+        );
+        if (!empty($descProject)) {
+            $this->descSeo = $descProject;
+        }
 
         return view('client.pages.project-detail', [
             'project' => $project,
             'relatedProjects' => $projects,
+            'titleSeo' =>$project->title,
+            'descSeo' => $this->descSeo,
+            'imageSeo' => asset('storage/projects/' . basename($project->image)),
         ]);
     }
 
@@ -238,7 +305,10 @@ class StorefrontController extends Controller
     {
         $products = Product::orderBy('name','asc')->get();
         return view('client.pages.contact',[
-            'products' => $products
+            'products' => $products,
+            'titleSeo' => $this->titleSeo . ' | Liên hệ',
+            'descSeo' => $this->descSeo,
+            'imageSeo' => $this->imageSeo,
         ]);
     }
 

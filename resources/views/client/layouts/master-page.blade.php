@@ -5,7 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title')</title>
-    @if (!empty($company?->favicon))
+
+    <meta name="description" content="{{ $descSeo  }}">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ $titleSeo  }}">
+    <meta property="og:description" content="{{ $descSeo }}">
+    <meta property="og:image" content="{{ $imageSeo }}">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:site_name" content="Tozu">
+
+    @if (!empty($company->favicon))
         <link rel="icon" href="{{ asset('storage/company/favicon/' . $company->favicon) }}">
     @endif
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
