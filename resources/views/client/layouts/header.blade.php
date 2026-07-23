@@ -20,11 +20,6 @@
 <header class="site-header" data-site-header>
     <div class="header-main">
         <div class="wrap-content header-main__inner">
-            <form class="header-search" action="{{ route('client.products') }}" method="get">
-                <input type="search" name="keyword" placeholder="Tìm sản phẩm..." aria-label="Tìm sản phẩm">
-                <button type="submit" aria-label="Tìm kiếm"><i class="bi bi-search"></i></button>
-            </form>
-
             <a class="header-logo" href="{{ route('index') }}" aria-label="{{$company->name}}">
                 @if (!empty($company->logo))
                     <img src="{{asset('storage/company/logo/'.$company->logo)}}" alt="{{$company->name}}">
@@ -32,6 +27,11 @@
                     <img src="{{asset('library/admin/AdminLTEFullLogo.png')}}" alt="AdminLTE Logo">
                 @endif
             </a>
+
+            <form class="header-search" action="{{ route('client.products') }}" method="get">
+                <input type="search" name="keyword" placeholder="Tìm sản phẩm..." aria-label="Tìm sản phẩm">
+                <button type="submit" aria-label="Tìm kiếm"><i class="bi bi-search"></i></button>
+            </form>
 
             <div class="header-actions">
                 <a class="consult-link" href="https://zalo.me/{{$company->hotline}}" target="_blank">Nhận tư vấn</a>

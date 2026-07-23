@@ -259,23 +259,25 @@ main {
 }
 
 .header-main__inner {
-    min-height: 86px;
+    min-height: 100px;
     display: grid;
     grid-template-columns: 300px 1fr 300px;
     align-items: center;
-    gap: 24px;
+    gap: 20px;
 }
 
 .header-logo {
-    justify-self: center;
+    justify-self: left;
 }
 
-.header-logo img,
+.header-logo img{
+    max-height: 80px;
+    object-fit: contain;
+}
 .mobile-drawer__logo img {
     max-height: 46px;
     object-fit: contain;
 }
-
 .header-search,
 .mobile-search {
     height: 44px;
@@ -285,7 +287,10 @@ main {
     border-radius: 999px;
     overflow: hidden;
 }
-
+.header-search{
+    width: 300px;
+    margin: 0 auto;
+}
 .header-search input,
 .mobile-search input {
     width: calc(100% - 40px);
