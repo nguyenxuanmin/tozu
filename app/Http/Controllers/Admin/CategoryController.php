@@ -44,6 +44,7 @@ class CategoryController extends Controller
     }
 
     public function save(Request $request){
+        $type = $request->type;
         $name = $request->name;
         $slug = Str::slug($name);
         $action = $request->action;
@@ -76,6 +77,7 @@ class CategoryController extends Controller
         
         $category->name = $name;
         $category->slug = $slug;
+        $category->type = $type;
         $category->save();
 
         return response()->json([

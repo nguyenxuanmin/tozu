@@ -2,34 +2,45 @@
     <div class="footer-article">
         <div class="wrap-content footer-grid">
             <section>
-                <h2>{{ $company->name }}</h2>
-                <ul class="footer-contact">
-                    <li><i class="bi bi-geo-alt"></i><span>{{ $company->address }}</span></li>
-                    <li><i class="bi bi-telephone"></i><span>{{ $company->hotline }}</span></li>
-                    <li><i class="bi bi-envelope"></i><span>{{ $company->email }}</span></li>
+                <h2>Giới thiệu</h2>
+                <ul class="footer-links">
+                    <li><a href="{{ route('client.about') }}">Giới thiệu</a></li>
+                    <li><a href="{{ route('client.products') }}">Sản phẩm</a></li>
+                    <li><a href="{{ route('client.projects') }}">Dự án</a></li>
+                    <li><a href="{{ route('client.news') }}">Tin tức</a></li>
+                    <li><a href="{{ route('client.contact') }}">Liên hệ</a></li>
+                    <li><a href="tel:{{$company->hotline}}">Hotline: {{$company->hotline}}</a></li>
                 </ul>
             </section>
 
             <section>
-                <h2>Chính sách</h2>
-                @if (count($policies))
+                <h2>Phòng tắm</h2>
+                @if (count($categories))
                     <ul class="footer-links">
-                        @foreach ($policies as $policy)
-                            <li><a href="{{ route('client.policy_detail', $policy->slug) }}">{{$policy->title}}</a></li>
+                        @foreach ($categories->where('type', 'tam') as $category)
+                            <li><a href="{{ route('client.products', ['category' => $category->slug]) }}">{{$category->name}}</a></li>
                         @endforeach
                     </ul>
                 @endif
             </section>
 
             <section>
-                <h2>Danh mục sản phẩm</h2>
+                <h2>Phòng bếp</h2>
                 @if (count($categories))
                     <ul class="footer-links">
-                        @foreach ($categories as $category)
+                        @foreach ($categories->where('type', 'bep') as $category)
                             <li><a href="{{ route('client.products', ['category' => $category->slug]) }}">{{$category->name}}</a></li>
                         @endforeach
                     </ul>
                 @endif
+            </section>
+
+            <section>
+                <h2>Đăng ký nhận tin</h2>
+                <form id="subscriberForm" class="subscriber-form" data-url-submit="{{route('client.process_subscriber')}}" data-url-complete="{{route('index')}}">
+                    <input type="email" name="email" value="" placeholder="Nhập email để nhận thông tin">
+                    <button type="submit">Đăng ký</button>
+                </form>
             </section>
         </div>
     </div>

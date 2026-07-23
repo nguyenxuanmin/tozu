@@ -15,7 +15,7 @@ use App\Models\Article;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Contact;
-use App\Models\Policy;
+use App\Models\Subscriber;
 
 class StorefrontController extends Controller
 {
@@ -291,12 +291,45 @@ class StorefrontController extends Controller
         ]);
     }
 
-    public function policyDetail(string $slug)
-    {
-        $policy = Policy::where('slug',$slug)->firstOrFail();
+    public function processSubscriber(Request $request)
+    { 
+        $email = $request->email;
+        if (empty($email)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Email không được để trống.'
+            ]);
+        }else{
+            $validator = Validator::make($request->all(), [
+                'email' => [
+                    'email:rfc,dns'
+                ]
+            ]);
 
-        return view('client.pages.policy-detail', [
-            'policy' => $policy
+            if ($validator->fails()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Email không đúng định dạng.'
+                ]);
+            }
+        }
+
+        $emailExist = Subscriber::where('email',$email)->first();
+        
+        if ($emailExist) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Email đã được đăng ký.'
+            ]);
+        }
+
+        $subscriber = new Subscriber();
+        $subscriber->email = $email;
+        $subscriber->save();
+        
+        return response()->json([
+            'success' => true,
+            'message' => ""
         ]);
     }
 }

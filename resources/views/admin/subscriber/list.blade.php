@@ -1,18 +1,18 @@
 @extends('admin.layouts.master-page')
 
 @section('title')
-    Chính sách
+    Đăng ký nhận tin
 @endsection
 
 @section('content')
     <div class="app-content-header">
         <div class="container-fluid">
             <div class="row">
-                <div class="col-sm-6"><h3 class="mb-0">Chính sách</h3></div>
+                <div class="col-sm-6"><h3 class="mb-0">Đăng ký nhận tin</h3></div>
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-end">
                       <li class="breadcrumb-item"><a href="{{route('admin')}}">Dashboard</a></li>
-                      <li class="breadcrumb-item active" aria-current="page">Chính sách</li>
+                      <li class="breadcrumb-item active" aria-current="page">Đăng ký nhận tin</li>
                     </ol>
                   </div>
             </div>
@@ -20,12 +20,9 @@
     </div>
     <div class="app-content">
         <div class="container-fluid">
-            <div class="mb-3">
-                <a class="btn btn-outline-primary" href="{{route('add_policy')}}" title="Thêm">Thêm</a>
-            </div>
             <div class="row">
                 <div class="col-12 col-md-4 mb-3">
-                    <form action="{{route('search_policy')}}">
+                    <form action="{{route('search_subscriber')}}">
                         <div class="input-group">
                             <input type="search" name="search" class="form-control form-control" placeholder="Tìm kiếm" value="{{$infoSearch}}">
                             <div class="input-group-append">
@@ -42,31 +39,30 @@
                 <thead class="table-dark">
                     <tr>
                         <th scope="col" width="80px" class="text-center">STT</th>
-                        <th scope="col">Tiêu đề</th>
-                        <th scope="col" width="150px">Ngày tạo</th>
-                        <th scope="col" width="350px" class="text-center">Hành động</th>
+                        <th scope="col">Email</th>
+                        <th scope="col" width="150px">Ngày đăng ký</th>
+                        <th scope="col" width="200px" class="text-center">Hành động</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @if (count($policies) == 0)
+                    @if (count($subscribers) == 0)
                         <tr>
                             <td valign="middle" class="text-center" colspan="4">Không có dữ liệu</td>
                         </tr>
                     @endif
-                    @foreach ($policies as $key => $policy)
+                    @foreach ($subscribers as $key => $subscriber)
                         <tr>
                             <td valign="middle" class="text-center">{{$key+1}}</td>
-                            <td valign="middle">{{$policy->title}}</td>
-                            <td valign="middle">{{$policy->created_at->format('d/m/Y')}}</td>
+                            <td valign="middle">{{$subscriber->email}}</td>
+                            <td valign="middle">{{$subscriber->created_at->format('d/m/Y')}}</td>
                             <td valign="middle" class="text-center">
-                                <a href="{{route('edit_policy',[$policy->id])}}" class="btn btn-outline-info" title="Sửa"><i class="fa-solid fa-pen-to-square"></i></a>
-                                <button class="btn btn-outline-danger" title="Xóa" onclick="deleteItem({{$policy->id}},'chính sách','{{route('delete_policy')}}');"><i class="fa-solid fa-trash"></i></button>
+                                <button class="btn btn-outline-danger" title="Xóa" onclick="deleteItem({{$subscriber->id}},'đăng ký nhận tin','{{route('delete_subscriber')}}');"><i class="fa-solid fa-trash"></i></button>
                             </td>
                         </tr>
                     @endforeach
                 </tbody>
             </table>
-            {{$policies->appends(['search' => $infoSearch])->links('admin.layouts.pagination')}}
+            {{$subscribers->appends(['search' => $infoSearch])->links('admin.layouts.pagination')}}
         </div>
     </div>
 @endsection

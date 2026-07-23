@@ -8,9 +8,11 @@
     @if (!empty($company?->favicon))
         <link rel="icon" href="{{ asset('storage/company/favicon/' . $company->favicon) }}">
     @endif
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
     <link rel="stylesheet" href="{{ asset('template/assets/bootstrap-icons/font/bootstrap-icons.css') }}">
     <link rel="stylesheet" href="{{ asset('css/storefront.css') }}">
-    @yield('header')
 </head>
 <body>
     <div class="site-shell">
@@ -25,6 +27,78 @@
         <i class="bi bi-arrow-up-short"></i>
     </button>
     <script src="{{ asset('js/storefront.js') }}"></script>
+    <script type="text/javascript" src="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        const csrfToken = $('meta[name="csrf-token"]').attr('content');
+        $(document).ready(function() {
+            if ($('.my-slider').length) {
+                $('.my-slider').slick({
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    nextArrow:
+                        '<div class="slick-arrow slick-next"><i class="bi bi-arrow-right"></i></div>',
+                    prevArrow:
+                        '<div class="slick-arrow slick-prev"><i class="bi bi-arrow-left"></i></div>',
+                    autoplay: true,
+                    arrows: true,
+                    fade: true,
+                    autoplaySpeed: 3000
+                });
+            }
+        });
+
+        let urlSubscriberSubmit = $('#subscriberForm').data('url-submit');
+        let urlSubscriberComplete = $('#subscriberForm').data('url-complete');
+        $('#subscriberForm').on('submit', function(e){
+            e.preventDefault();
+            var formData = new FormData(this);
+            let timerInterval;
+            Swal.fire({
+                title: "Đang thực hiện",
+                timer: 8000,
+                timerProgressBar: true,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+            $.ajax({
+                url: urlSubscriberSubmit,
+                headers: {
+                    'X-CSRF-TOKEN': csrfToken
+                },
+                type: 'POST',
+                data: formData,
+                contentType: false,
+                processData: false, 
+                success: function(response) {
+                    setTimeout(function() {
+                        if (response.success == true) {
+                            Swal.fire({
+                                text: "Thành công!",
+                                icon: "success",
+                                showConfirmButton: false,
+                                timer: 1500
+                            }).then((result) => {
+                                location.href = urlSubscriberComplete;
+                            });
+                        }else{
+                            Swal.fire({
+                                text: response.message,
+                                icon: "error",
+                                showConfirmButton: false,
+                                timer: 2000
+                            });
+                        }
+                    }, 1500);
+                },
+                error: function(xhr) {
+                    console.log(xhr);
+                }
+            });
+        });
+    </script>
+
     @yield('scripts')
 </body>
 </html>

@@ -11,12 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('policies', function (Blueprint $table) {
-            $table->id();
-            $table->string('title')->nullable();
-            $table->string('slug')->nullable();
-            $table->text('content')->nullable();
-            $table->timestamps();
+        Schema::table('categories', function (Blueprint $table) {
+            $table->string('type')->nullable()->after('slug');
         });
     }
 
@@ -25,6 +21,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('policies');
+        Schema::table('categories', function (Blueprint $table) {
+            $table->dropColumn('type');
+        });
     }
 };

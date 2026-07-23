@@ -30,6 +30,13 @@
                                     <label class="form-label">Tên danh mục sản phẩm</label>
                                     <input type="text" class="form-control" name="name" value="@if (isset($category)){{$category->name}}@endif">
                                 </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Nhóm</label>
+                                    <select class="form-select" name="type">
+                                        <option @if((isset($category)) && ($category->type == 'tam') || !isset($category)) selected @endif value="tam">Phòng tắm</option>
+                                        <option @if((isset($category)) && ($category->type == 'bep')) selected @endif value="bep">Phòng bếp</option>
+                                </select>
+                                </div>
                             </div>
                             <div class="col-12 mb-3 text-end">
                                 @if ($action == 'add')

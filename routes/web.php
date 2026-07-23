@@ -16,9 +16,9 @@ use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProductDetailController;
 use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\ArticleController;
-use App\Http\Controllers\Admin\PolicyController;
 use App\Http\Controllers\Admin\ContactController;
 use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\SubscriberController;
 use App\Http\Controllers\Client\StorefrontController;
 
 Route::group(['middleware' => [SystemAuth::class]], function () {
@@ -66,13 +66,6 @@ Route::group(['middleware' => [SystemAuth::class]], function () {
         Route::post('/article/delete', [ArticleController::class, 'delete'])->name('delete_article');
         Route::get('/article/edit/{id}', [ArticleController::class, 'edit'])->name('edit_article');
         Route::get('/article/search', [ArticleController::class, 'search'])->name('search_article');
-        // Chính sách
-        Route::get('/policy', [PolicyController::class, 'show'])->name('list_policy');
-        Route::get('/policy/add', [PolicyController::class, 'add'])->name('add_policy');
-        Route::post('/policy/save', [PolicyController::class, 'save'])->name('save_policy');
-        Route::post('/policy/delete', [PolicyController::class, 'delete'])->name('delete_policy');
-        Route::get('/policy/edit/{id}', [PolicyController::class, 'edit'])->name('edit_policy');
-        Route::get('/policy/search', [PolicyController::class, 'search'])->name('search_policy');
         // Liên hệ
         Route::get('/contact', [ContactController::class, 'show'])->name('list_contact');
         Route::get('/contact/view/{id}', [ContactController::class, 'view'])->name('view_contact');
@@ -82,6 +75,10 @@ Route::group(['middleware' => [SystemAuth::class]], function () {
         Route::get('/order', [OrderController::class, 'show'])->name('list_order');
         Route::get('/order/view/{id}', [OrderController::class, 'view'])->name('view_order');
         Route::get('/order/search', [OrderController::class, 'search'])->name('search_order');
+        // Liên hệ
+        Route::get('/subscriber', [SubscriberController::class, 'show'])->name('list_subscriber');
+        Route::post('/subscriber/delete', [SubscriberController::class, 'delete'])->name('delete_subscriber');
+        Route::get('/subscriber/search', [SubscriberController::class, 'search'])->name('search_subscriber');
         // Company
         Route::get('/company', [CompanyController::class, 'show'])->name('company');
         Route::post('/company', [CompanyController::class, 'save'])->name('save_company');
@@ -105,7 +102,7 @@ Route::group(['middleware' => [SystemAuth::class]], function () {
     Route::get('/tin-tuc/{slug}', [StorefrontController::class, 'articleDetail'])->name('client.article_detail');
     Route::get('/lien-he', [StorefrontController::class, 'contact'])->name('client.contact');
     Route::post('/lien-he', [StorefrontController::class, 'processContact'])->name('client.process_contact');
-    Route::get('/chinh-sach/{slug}', [StorefrontController::class, 'policyDetail'])->name('client.policy_detail');
+    Route::post('/', [StorefrontController::class, 'processSubscriber'])->name('client.process_subscriber');
 });
 
 Route::group(['middleware' => [CheckSystemAuth::class]], function () {

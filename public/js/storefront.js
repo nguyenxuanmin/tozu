@@ -13,10 +13,13 @@
     function updateHeaderState() {
         const currentScrollY = window.scrollY;
         const isScrolled = currentScrollY > 80;
-        const isScrollingDown = currentScrollY > lastScrollY && currentScrollY > 120;
+
+        // show header-main only when user is at the very top (10px tolerance)
+        const isAtTop = currentScrollY <= 10;
 
         header?.classList.toggle("is-scrolled", isScrolled);
-        header?.classList.toggle("is-header-hidden", isScrollingDown);
+        // show header-main when at top; hide otherwise
+        header?.classList.toggle("is-header-hidden", !isAtTop);
         backToTop?.classList.toggle("is-visible", isScrolled);
 
         lastScrollY = currentScrollY <= 0 ? 0 : currentScrollY;
@@ -29,24 +32,6 @@
         drawer?.addEventListener("click", (event) => {
             if (event.target === drawer) drawer.classList.remove("is-open");
         });
-    }
-
-    function setupSlider() {
-        const slider = document.querySelector("[data-slider]");
-        if (!slider) return;
-
-        const slides = [...slider.querySelectorAll(".hero-slide")];
-        let activeIndex = 0;
-
-        const showSlide = (nextIndex) => {
-            slides[activeIndex].classList.remove("is-active");
-            activeIndex = (nextIndex + slides.length) % slides.length;
-            slides[activeIndex].classList.add("is-active");
-        };
-
-        slider.querySelector("[data-slider-prev]")?.addEventListener("click", () => showSlide(activeIndex - 1));
-        slider.querySelector("[data-slider-next]")?.addEventListener("click", () => showSlide(activeIndex + 1));
-        setInterval(() => showSlide(activeIndex + 1), 5200);
     }
 
     function setupGallery() {
@@ -417,7 +402,6 @@
     updateHeaderState();
     setupMobileMenu();
     setupMobileSubmenus();
-    setupSlider();
     setupGallery();
     setupQuantityControls();
     setupTabs();

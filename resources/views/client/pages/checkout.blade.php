@@ -2,11 +2,6 @@
 
 @section('title', 'Đặt hàng')
 
-@section('header')
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
-@endsection
-
 @section('content')
     @include('client.partials.page-hero', [
         'title' => 'Đặt hàng',
@@ -40,9 +35,7 @@
 @endsection
 
 @section('scripts')
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
-        const csrfToken = $('meta[name="csrf-token"]').attr('content');
         let urlSubmit = $('#checkoutForm').data('url-submit');
         let urlComplete = $('#checkoutForm').data('url-complete');
         $('#checkoutForm').on('submit', function(e){

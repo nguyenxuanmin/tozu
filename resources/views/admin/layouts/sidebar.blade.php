@@ -47,13 +47,13 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="{{route('list_policy')}}" class="nav-link @if (request()->is('policy*')) active @endif">
-                        <p>Chính sách</p>
+                    <a href="{{route('list_contact')}}" class="nav-link @if (request()->is('contact*')) active @endif">
+                        <p>Liên hệ</p>
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="{{route('list_contact')}}" class="nav-link @if (request()->is('contact*')) active @endif">
-                        <p>Liên hệ</p>
+                    <a href="{{route('list_subscriber')}}" class="nav-link @if (request()->is('subscriber*')) active @endif">
+                        <p>Đăng ký nhận tin</p>
                     </a>
                 </li>
                 <li class="nav-item">

@@ -4,27 +4,13 @@
 
 @section('content')
     @if (count($sliders))
-        <section class="hero-slider" data-slider>
-            @foreach ($sliders as $index => $slider)
-                <article class="hero-slide {{ $index === 0 ? 'is-active' : '' }}">
-                    <img src="{{asset('storage/sliders/'.$slider->image)}}" alt="{{ $slider['title'] }}">
-                    @php
-                        /*
-                    @endphp
-                    <div class="hero-slide__content">
-                        <p>Thiết bị bếp - phòng tắm cao cấp</p>
-                        <h1>{{ $slider['title'] }}</h1>
-                        <span>{{ $slider['subtitle'] }}</span>
-                        <a href="{{ route('client.products') }}">Xem sản phẩm</a>
+        <section class="section-slider">
+            <div class="my-slider">
+                @foreach ($sliders as $slider)
+                    <div class="item-slider">
+                        <img src="{{asset('storage/sliders/'.$slider->image)}}" alt="{{ $slider['title'] }}">
                     </div>
-                    @php
-                        */
-                    @endphp
-                </article>
-            @endforeach
-            <div class="hero-slider__controls">
-                <button type="button" data-slider-prev aria-label="Slide trước"><i class="bi bi-arrow-left"></i></button>
-                <button type="button" data-slider-next aria-label="Slide sau"><i class="bi bi-arrow-right"></i></button>
+                @endforeach
             </div>
         </section>
     @endif
