@@ -47,10 +47,10 @@
 
     <div class="footer-powered">
         <div class="wrap-content">
-            <p>© {{ date('Y') }} <strong>{{ $company->name }}</strong>. All rights reserved.</p>
-            <a class="floating-cart" href="{{ route('client.cart') }}" aria-label="Giỏ hàng">
-                <i class="bi bi-cart3"></i><span data-cart-count>0</span>
-            </a>
+            <p>© {{ date('Y') }} <strong>TOZU</strong>. All rights reserved.</p>
         </div>
     </div>
+    <a class="floating-cart" href="{{ route('client.cart') }}" aria-label="Giỏ hàng">
+        <i class="bi bi-cart3"></i><span data-cart-count>0</span>
+    </a>
 </footer>
