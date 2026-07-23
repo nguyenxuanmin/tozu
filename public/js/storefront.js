@@ -203,12 +203,14 @@
                     <h2>${item.name || ''}</h2>
                     <p>${item.code || ''}</p>
                 </div>
-                <div class="quantity-control compact" data-quantity>
-                    <button type="button" data-quantity-minus>-</button>
-                    <input type="number" value="${Number(item.quantity || 1)}" min="1" aria-label="Số lượng ${item.name || ''}">
-                    <button type="button" data-quantity-plus>+</button>
+                <div class='quantity-price'>
+                    <div class="quantity-control compact" data-quantity>
+                        <button type="button" data-quantity-minus>-</button>
+                        <input type="number" value="${Number(item.quantity || 1)}" min="1" aria-label="Số lượng ${item.name || ''}">
+                        <button type="button" data-quantity-plus>+</button>
+                    </div>
+                    <strong data-row-total>${formatCurrency((Number(item.price || 0)) * Number(item.quantity || 1))}</strong>
                 </div>
-                <strong data-row-total>${formatCurrency((Number(item.price || 0)) * Number(item.quantity || 1))}</strong>
                 <button class="remove-row" type="button" data-remove-row aria-label="Xóa ${item.name || ''}"><i class="bi bi-trash"></i></button>
             </article>
         `).join("");

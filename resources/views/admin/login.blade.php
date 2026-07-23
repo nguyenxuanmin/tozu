@@ -16,7 +16,7 @@
         <div class="login-box">
             <div class="login-logo">
                 @if (!empty($company->favicon))
-                    <img src="{{asset('storage/company/logo/'.$company->logo)}}" alt="{{$company->name}}" class="brand-image" />
+                    <img src="{{asset('storage/company/logo/'.$company->logo)}}" alt="{{$company->name}}" class="brand-image" style='height: 50px;'/>
                 @else
                     <img src="{{asset('library/admin/AdminLTEFullLogo.png')}}" alt="AdminLTE Logo" class="brand-image" />
                 @endif

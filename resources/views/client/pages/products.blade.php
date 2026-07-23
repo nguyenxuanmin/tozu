@@ -1,10 +1,10 @@
 @extends('client.layouts.master-page')
 
-@section('title', 'Sản phẩm')
+@section('title', $title)
 
 @section('content')
     @include('client.partials.page-hero', [
-        'title' => 'Sản phẩm',
+        'title' => $title,
     ])
 
     <section class="section-space">

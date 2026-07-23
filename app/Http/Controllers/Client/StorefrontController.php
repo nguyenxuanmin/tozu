@@ -47,6 +47,7 @@ class StorefrontController extends Controller
 
     public function products(Request $request)
     {
+        $title = 'Sản phẩm';
         $keyword = trim((string) $request->query('keyword', ''));
         $category = trim((string) $request->query('category', ''));
         $sort = trim((string) $request->query('sort', ''));
@@ -61,10 +62,10 @@ class StorefrontController extends Controller
         }
 
         if ($category !== '') {
-            $categoryId = Category::where('slug', $category)->value('id');
-
-            if ($categoryId) {
-                $productsQuery->where('category_id', $categoryId);
+            $categoryData = Category::where('slug', $category)->firstOrFail();
+            $title = $categoryData->name;
+            if ($categoryData) {
+                $productsQuery->where('category_id', $categoryData->id);
             }
         }
 
@@ -90,6 +91,7 @@ class StorefrontController extends Controller
             'keyword' => $keyword,
             'activeCategory' => $category,
             'sort' => $sort,
+            'title' => $title
         ]);
     }
 
