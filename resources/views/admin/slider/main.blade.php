@@ -25,14 +25,6 @@
                 <form id="submitForm" enctype="multipart/form-data" data-url-submit="{{route('save_slider')}}" data-url-complete="{{route('list_slider')}}">
                     <div class="card-body">
                         <div class="row">
-                            <div class="col-12 mb-3">
-                                @if ($action == 'add')
-                                    <button class="btn btn-primary">Thêm</button>
-                                @else
-                                    <button class="btn btn-info">Cập nhật</button>
-                                @endif
-                                <a href="{{route('list_slider')}}" class="btn btn-dark">Trở lại</a>
-                            </div>
                             <div class="col-12 col-md-6">
                                 <div class="mb-3">
                                     <label class="form-label">Tiêu đề</label>
@@ -52,6 +44,14 @@
                                         <img id="imageMobileContent" src="@if (isset($slider) && !empty($slider->image_mobile)){{ asset(config('app.upload_url') . '/sliders/' . basename($slider->image_mobile)) }}@else{{asset('library/admin/default-image.png')}}@endif" alt="Image preview" style="max-width: 100%; max-height: 200px;">
                                     </div>
                                 </div>
+                            </div>
+                            <div class="col-12 mb-3 text-end">
+                                @if ($action == 'add')
+                                    <button class="btn btn-primary">Thêm</button>
+                                @else
+                                    <button class="btn btn-info">Cập nhật</button>
+                                @endif
+                                <a href="{{route('list_slider')}}" class="btn btn-dark">Trở lại</a>
                             </div>
                         </div>
                     </div>
