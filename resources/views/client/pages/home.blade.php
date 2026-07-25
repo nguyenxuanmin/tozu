@@ -10,7 +10,7 @@
                     <div class="item-slider">
                         <picture>
                             <source media="(max-width:768px)"
-                                    srcset="{{ asset(config('app.upload_url') . '/sliders/' . basename($slider->image_mobile)) }}">
+                                    srcset="@if(!empty($slider->image_mobile)){{ asset(config('app.upload_url') . '/sliders/' . basename($slider->image_mobile)) }}@else {{ asset(config('app.upload_url') . '/sliders/' . basename($slider->image)) }} @endif">
                             <img src="{{ asset(config('app.upload_url') . '/sliders/' . basename($slider->image)) }}"
                                 alt="{{ $slider['title'] }}">
                         </picture>
