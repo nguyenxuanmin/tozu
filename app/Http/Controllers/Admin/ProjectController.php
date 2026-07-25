@@ -87,7 +87,7 @@ class ProjectController extends Controller
                 if (app()->environment('local')) {
                     $imagePath = public_path('storage/projects/' . $project->image);
                 } else {
-                    $imagePath = base_path('../public_html/storage/projects/' . $project->image);
+                    $imagePath = rtrim(env('SHARED_UPLOAD_PATH'), '/') . '/projects/' . $project->image;
                 }
                 if (file_exists($imagePath) && is_file($imagePath)) {
                     unlink($imagePath);
@@ -122,7 +122,7 @@ class ProjectController extends Controller
         if (app()->environment('local')) {
             $imagePath = public_path('storage/projects/' . $project->image);
         } else {
-            $imagePath = base_path('../public_html/storage/projects/' . $project->image);
+            $imagePath = rtrim(env('SHARED_UPLOAD_PATH'), '/') . '/projects/' . $project->image;
         }
         if (file_exists($imagePath) && is_file($imagePath)) {
             unlink($imagePath);

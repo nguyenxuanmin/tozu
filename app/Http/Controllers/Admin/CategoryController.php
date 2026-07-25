@@ -92,7 +92,7 @@ class CategoryController extends Controller
             if (app()->environment('local')) {
                 $imagePath = public_path('storage/products/' . $item->image);
             } else {
-                $imagePath = base_path('../public_html/storage/products/' . $item->image);
+                $imagePath = rtrim(env('SHARED_UPLOAD_PATH'), '/') . '/products/' . $item->image;
             }
             if (file_exists($imagePath) && is_file($imagePath)) {
                 unlink($imagePath);

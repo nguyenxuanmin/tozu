@@ -156,7 +156,10 @@
         const subtotal = items.reduce((sum, item) => sum + Number(item.price || 0) * Number(item.quantity || 1), 0);
         container.innerHTML = items.map((item) => `
             <div class="checkout-item">
-                <span>${item.name || ''}</span>
+                <p class='checkout-item-detail'>
+                    <span><b>${item.name || ''}</b></span>
+                    <span>Số lượng: ${item.quantity || ''}</span>
+                </p>
                 <strong>${formatCurrency(Number(item.price || 0) * Number(item.quantity || 1))}</strong>
             </div>
         `).join("");

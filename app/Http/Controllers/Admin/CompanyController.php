@@ -47,7 +47,7 @@ class CompanyController extends Controller
             if (app()->environment('local')) {
                 $imagePath = public_path('storage/company/logo/' . $company->logo);
             } else {
-                $imagePath = base_path('../public_html/storage/company/logo/' . $company->logo);
+                $imagePath = rtrim(env('SHARED_UPLOAD_PATH'), '/') . '/company/logo/' . $company->logo;
             }
             if (file_exists($imagePath) && is_file($imagePath)) {
                 unlink($imagePath);
@@ -67,7 +67,7 @@ class CompanyController extends Controller
             if (app()->environment('local')) {
                 $imagePath = public_path('storage/company/favicon/' . $company->favicon);
             } else {
-                $imagePath = base_path('../public_html/storage/company/favicon/' . $company->favicon);
+                $imagePath = rtrim(env('SHARED_UPLOAD_PATH'), '/') . '/company/favicon/' . $company->favicon;
             }
             if (file_exists($imagePath) && is_file($imagePath)) {
                 unlink($imagePath);

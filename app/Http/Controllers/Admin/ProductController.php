@@ -117,7 +117,7 @@ class ProductController extends Controller
             if (app()->environment('local')) {
                 $imagePath = public_path('storage/products/' . $product->image);
             } else {
-                $imagePath = base_path('../public_html/storage/products/' . $product->image);
+                $imagePath = rtrim(env('SHARED_UPLOAD_PATH'), '/') . '/products/' . $product->image;
             }
             if (file_exists($imagePath) && is_file($imagePath)) {
                 unlink($imagePath);
@@ -153,7 +153,8 @@ class ProductController extends Controller
                     if (app()->environment('local')) {
                         $uploadDir = public_path('storage/products/');
                     } else {
-                        $uploadDir = base_path('../public_html/storage/products/');
+                        $uploadDir = rtrim(env('SHARED_UPLOAD_PATH'), '/') . '/products/';
+
                     }
                     if (!file_exists($uploadDir)) {
                         mkdir($uploadDir, 0777, true);
@@ -178,7 +179,7 @@ class ProductController extends Controller
         if (app()->environment('local')) {
             $imagePath = public_path('storage/products/' . $product->image);
         } else {
-            $imagePath = base_path('../public_html/storage/products/' . $product->image);
+            $imagePath = rtrim(env('SHARED_UPLOAD_PATH'), '/') . '/products/' . $product->image;
         }
         if (file_exists($imagePath) && is_file($imagePath)) {
             unlink($imagePath);
@@ -187,7 +188,7 @@ class ProductController extends Controller
             if (app()->environment('local')) {
                 $imagePath = public_path('storage/products/' . $item->image);
             } else {
-                $imagePath = base_path('../public_html/storage/products/' . $item->image);
+                $imagePath = rtrim(env('SHARED_UPLOAD_PATH'), '/') . '/products/' . $item->image;
             }
             if (file_exists($imagePath) && is_file($imagePath)) {
                 unlink($imagePath);
@@ -218,7 +219,7 @@ class ProductController extends Controller
         if (app()->environment('local')) {
             $imagePath = public_path('storage/products/' . $productImage->image);
         } else {
-            $imagePath = base_path('../public_html/storage/products/' . $productImage->image);
+            $imagePath = rtrim(env('SHARED_UPLOAD_PATH'), '/') . '/products/' . $productImage->image;
         }
         if (file_exists($imagePath)) {
             unlink($imagePath);

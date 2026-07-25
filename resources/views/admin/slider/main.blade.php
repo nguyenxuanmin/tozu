@@ -42,7 +42,7 @@
                                     <label class="form-label">Hình ảnh</label>
                                     <input type="file" class="form-control mb-3" name="image" id="imageUpload" accept="image/*">
                                     <div class="imageContent">
-                                        <img id="imageContent" src="@if (isset($slider) && !empty($slider->image)){{asset('storage/sliders/' . basename($slider->image))}}@else{{asset('library/admin/default-image.png')}}@endif" alt="Image preview" style="max-width: 100%; max-height: 300px;">
+                                        <img id="imageContent" src="@if (isset($slider) && !empty($slider->image)){{ asset(env('UPLOAD_URL') . '/sliders/' . basename($slider->image)) }}@else{{asset('library/admin/default-image.png')}}@endif" alt="Image preview" style="max-width: 100%; max-height: 300px;">
                                     </div>
                                 </div>
                             </div>

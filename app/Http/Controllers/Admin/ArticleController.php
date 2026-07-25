@@ -87,7 +87,7 @@ class ArticleController extends Controller
                 if (app()->environment('local')) {
                     $imagePath = public_path('storage/articles/' . $article->image);
                 } else {
-                    $imagePath = base_path('../public_html/storage/articles/' . $article->image);
+                    $imagePath = rtrim(env('SHARED_UPLOAD_PATH'), '/') . '/articles/' . $article->image;
                 }
                 if (file_exists($imagePath) && is_file($imagePath)) {
                     unlink($imagePath);
@@ -122,7 +122,7 @@ class ArticleController extends Controller
         if (app()->environment('local')) {
             $imagePath = public_path('storage/articles/' . $article->image);
         } else {
-            $imagePath = base_path('../public_html/storage/articles/' . $article->image);
+            $imagePath = rtrim(env('SHARED_UPLOAD_PATH'), '/') . '/articles/' . $article->image;
         }
         if (file_exists($imagePath) && is_file($imagePath)) {
             unlink($imagePath);

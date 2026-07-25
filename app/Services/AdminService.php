@@ -9,7 +9,7 @@ class AdminService
         if (app()->environment('local')) {
             $uploadDir = public_path('storage/'.$folder.'/');
         } else {
-            $uploadDir = base_path('../public_html/storage/' . $folder . '/');
+            $uploadDir =  rtrim(env('SHARED_UPLOAD_PATH'), '/') . '/' . $folder . '/';
         }
         $imageFileType = strtolower(pathinfo($targetFile, PATHINFO_EXTENSION));
         $check = getimagesize($image["tmp_name"]);

@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Tozu">
 
     @if (!empty($company->favicon))
-        <link rel="icon" href="{{ asset('storage/company/favicon/' . $company->favicon) }}">
+        <link rel="icon" href="{{ asset(env('UPLOAD_URL') . '/company/favicon/' . basename($company->favicon)) }}">
     @endif
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">

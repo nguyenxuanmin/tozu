@@ -69,7 +69,7 @@
                             <td valign="middle" class="text-center">{{$key+1}}</td>
                             <td valign="middle" class="text-center">
                                 @if (!empty($product->image))
-                                    <img src="{{asset('storage/products/' . basename($product->image))}}" alt="{{$product->name}}" class="object-fit-cover" style="max-width: 100%; max-height: 100px;">
+                                    <img src="{{ asset(env('UPLOAD_URL') . '/products/' . basename($product->image)) }}" alt="{{$product->name}}" class="object-fit-cover" style="max-width: 100%; max-height: 100px;">
                                 @else
                                     <img src="{{asset('library/admin/default-image.png')}}" alt="{{$product->name}}" style="max-width: 100%; max-height: 100px;">
                                 @endif
