@@ -1,6 +1,6 @@
 <article class="product-card">
     <a class="product-card__image" href="{{ route('client.product_detail', $product['slug']) }}">
-        <img src="{{ asset(env('UPLOAD_URL') . '/products/' . basename($product['image'])) }}" alt="{{ $product['name'] }}">
+        <img src="{{ asset(config('app.upload_url') . '/products/' . basename($product['image'])) }}" alt="{{ $product['name'] }}">
     </a>
     <div class="product-card__body">
         <p class="product-card__category">{{ $product['category']['name'] }}</p>
@@ -29,7 +29,7 @@
                     data-product-slug="{{ $product['slug'] }}"
                     data-product-name="{{ $product['name'] }}"
                     data-product-code="{{ $product['code'] ?? '' }}"
-                    data-product-image="{{ asset(env('UPLOAD_URL') . '/products/' . basename($product['image'])) }}"
+                    data-product-image="{{ asset(config('app.upload_url') . '/products/' . basename($product['image'])) }}"
                     data-product-price="{{ $product['price'] ?? 0 }}"
                     data-product-discount="{{ $product['discount'] ?? 0 }}"
                     aria-label="Thêm {{ $product['name'] }} vào giỏ">

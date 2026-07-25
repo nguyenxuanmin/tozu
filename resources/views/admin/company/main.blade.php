@@ -47,14 +47,14 @@
                                     <label for="logo" class="form-label">Logo</label>
                                     <input type="file" class="form-control mb-3" name="logo" id="logo" accept="image/*">
                                     <div class="logoContent">
-                                        <img id="logoContent" src="@if (!empty($company->logo)){{ asset(env('UPLOAD_URL') . '/company/logo/' . basename($company->logo)) }}@else{{asset('library/admin/default-image.png')}}@endif" alt="Logo preview" style="max-width: 100%; max-height: 150px;">
+                                        <img id="logoContent" src="@if (!empty($company->logo)){{ asset(config('app.upload_url') . '/company/logo/' . basename($company->logo)) }}@else{{asset('library/admin/default-image.png')}}@endif" alt="Logo preview" style="max-width: 100%; max-height: 150px;">
                                     </div>
                                 </div>
                                 <div class="mb-3">
                                     <label for="favicon" class="form-label">Favicon</label>
                                     <input type="file" class="form-control mb-3" name="favicon" id="favicon" accept="image/*">
                                     <div class="faviconContent">
-                                        <img id="faviconContent" src="@if (!empty($company->favicon)){{ asset(env('UPLOAD_URL') . '/company/favicon/' . basename($company->favicon)) }}@else{{asset('library/admin/default-image.png')}}@endif" alt="Favicon preview" style="max-width: 100%; max-height: 100px;">
+                                        <img id="faviconContent" src="@if (!empty($company->favicon)){{ asset(config('app.upload_url') . '/company/favicon/' . basename($company->favicon)) }}@else{{asset('library/admin/default-image.png')}}@endif" alt="Favicon preview" style="max-width: 100%; max-height: 100px;">
                                     </div>
                                 </div>
                             </div>

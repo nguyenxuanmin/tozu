@@ -22,7 +22,7 @@
         <div class="wrap-content header-main__inner">
             <a class="header-logo" href="{{ route('index') }}" aria-label="{{$company->name}}">
                 @if (!empty($company->logo))
-                    <img src="{{ asset(env('UPLOAD_URL') . '/company/logo/' . basename($company->logo)) }}" alt="{{$company->name}}">
+                    <img src="{{ asset(config('app.upload_url') . '/company/logo/' . basename($company->logo)) }}" alt="{{$company->name}}">
                 @else
                     <img src="{{asset('library/admin/AdminLTEFullLogo.png')}}" alt="AdminLTE Logo">
                 @endif
@@ -77,7 +77,7 @@
             </button>
             <a class="mobile-drawer__logo" href="{{ route('index') }}">
                 @if (!empty($company->logo))
-                    <img src="{{ asset(env('UPLOAD_URL') . '/company/logo/' . basename($company->logo)) }}" alt="{{$company->name}}">
+                    <img src="{{ asset(config('app.upload_url') . '/company/logo/' . basename($company->logo)) }}" alt="{{$company->name}}">
                 @else
                     <img src="{{asset('library/admin/AdminLTEFullLogo.png')}}" alt="AdminLTE Logo">
                 @endif

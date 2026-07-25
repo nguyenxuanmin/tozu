@@ -42,7 +42,7 @@
                         <tr>
                             <td valign="middle" class="text-center">{{$key+1}}</td>
                             <td valign="middle">
-                                <img src="@if (!empty($slider->image)){{ asset(env('UPLOAD_URL') . '/sliders/' . basename($slider->image)) }}@else{{asset('library/admin/default-image.png')}}@endif" alt="{{$slider->name}}" class="w-100 object-fit-cover" style="max-height: 250px;">
+                                <img src="@if (!empty($slider->image)){{ asset(config('app.upload_url') . '/sliders/' . basename($slider->image)) }}@else{{asset('library/admin/default-image.png')}}@endif" alt="{{$slider->name}}" class="w-100 object-fit-cover" style="max-height: 250px;">
                             </td>
                             <td valign="middle">{{$slider->title}}</td>
                             <td valign="middle" class="text-center">

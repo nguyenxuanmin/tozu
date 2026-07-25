@@ -11,16 +11,16 @@
         <div class="wrap-content product-detail-layout">
             <div class="product-gallery" data-gallery>
                 <div class="product-gallery__main">
-                    <img src="{{ asset(env('UPLOAD_URL') . '/products/' . basename($product['image'])) }}" alt="{{ $product['name'] }}" data-gallery-main>
+                    <img src="{{ asset(config('app.upload_url') . '/products/' . basename($product['image'])) }}" alt="{{ $product['name'] }}" data-gallery-main>
                 </div>
                 @if (count($product['productImages']))
                     <div class="product-gallery__thumbs">
-                        <button type="button" data-gallery-thumb="{{ asset(env('UPLOAD_URL') . '/products/' . basename($product['image'])) }}">
-                            <img src="{{ asset(env('UPLOAD_URL') . '/products/' . basename($product['image'])) }}" alt="{{ $product['name'] }}">
+                        <button type="button" data-gallery-thumb="{{ asset(config('app.upload_url') . '/products/' . basename($product['image'])) }}">
+                            <img src="{{ asset(config('app.upload_url') . '/products/' . basename($product['image'])) }}" alt="{{ $product['name'] }}">
                         </button>
                         @foreach ($product['productImages'] as $productImage)
-                            <button type="button" data-gallery-thumb="{{ asset(env('UPLOAD_URL') . '/products/' . basename($productImage['image'])) }}">
-                                <img src="{{ asset(env('UPLOAD_URL') . '/products/' . basename($productImage['image'])) }}" alt="{{ $product['name'] }}">
+                            <button type="button" data-gallery-thumb="{{ asset(config('app.upload_url') . '/products/' . basename($productImage['image'])) }}">
+                                <img src="{{ asset(config('app.upload_url') . '/products/' . basename($productImage['image'])) }}" alt="{{ $product['name'] }}">
                             </button>
                         @endforeach
                     </div>
@@ -65,7 +65,7 @@
                             data-product-slug="{{ $product['slug'] }}"
                             data-product-name="{{ $product['name'] }}"
                             data-product-code="{{ $product['code'] ?? '' }}"
-                            data-product-image="{{ asset(env('UPLOAD_URL') . '/products/' . basename($product['image'])) }}"
+                            data-product-image="{{ asset(config('app.upload_url') . '/products/' . basename($product['image'])) }}"
                             data-product-price="{{ $product['price'] ?? 0 }}"
                             data-product-discount="{{ $product['discount'] ?? 0 }}">
                             <i class="bi bi-bag-plus"></i> Thêm vào giỏ
@@ -78,7 +78,7 @@
                             data-product-slug="{{ $product['slug'] }}"
                             data-product-name="{{ $product['name'] }}"
                             data-product-code="{{ $product['code'] ?? '' }}"
-                            data-product-image="{{ asset(env('UPLOAD_URL') . '/products/' . basename($product['image'])) }}"
+                            data-product-image="{{ asset(config('app.upload_url') . '/products/' . basename($product['image'])) }}"
                             data-product-price="{{ $product['price'] ?? 0 }}"
                             data-product-discount="{{ $product['discount'] ?? 0 }}">
                             <i class="bi bi-cart-check"></i> Mua ngay

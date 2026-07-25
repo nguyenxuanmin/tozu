@@ -26,7 +26,7 @@ class StorefrontController extends Controller
         $about = About::first();
         $this->titleSeo = $company->name;
         $this->descSeo = $about->description;
-        $this->imageSeo = asset('storage/company/logo/' . $company->logo);
+        $this->imageSeo = asset(config('app.upload_url') . '/company/logo/' . basename($company->logo)) ;
     }
 
     public function home()
@@ -133,7 +133,7 @@ class StorefrontController extends Controller
             'relatedProducts' => $products,
             'titleSeo' => $product->name,
             'descSeo' => $this->descSeo,
-            'imageSeo' => asset('storage/products/' . basename($product->image)),
+            'imageSeo' => asset(config('app.upload_url') . '/products/' . basename($product->image)),
         ]);
     }
 
@@ -265,7 +265,7 @@ class StorefrontController extends Controller
             'relatedArticles' => $articles,
             'titleSeo' =>$article->title,
             'descSeo' => $this->descSeo,
-            'imageSeo' => asset('storage/articles/' . basename($article->image)),
+            'imageSeo' => asset(config('app.upload_url') . '/articles/' . basename($article->image)),
         ]);
     }
 
@@ -297,7 +297,7 @@ class StorefrontController extends Controller
             'relatedProjects' => $projects,
             'titleSeo' =>$project->title,
             'descSeo' => $this->descSeo,
-            'imageSeo' => asset('storage/projects/' . basename($project->image)),
+            'imageSeo' => asset(config('app.upload_url') . '/projects/' . basename($project->image)),
         ]);
     }
 

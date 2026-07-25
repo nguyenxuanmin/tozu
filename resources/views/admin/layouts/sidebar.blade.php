@@ -3,7 +3,7 @@
         <a href="{{route('admin')}}" class="brand-link">
             @if (!empty($company->logo))
 
-                <img src="{{ asset(env('UPLOAD_URL') . '/company/logo/' . basename($company->logo)) }}" alt="{{$company->name}}" class="brand-image opacity-75 shadow" />
+                <img src="{{ asset(config('app.upload_url') . '/company/logo/' . basename($company->logo)) }}" alt="{{$company->name}}" class="brand-image opacity-75 shadow" />
             @else
                 <img src="{{asset('library/admin/AdminLTEFullLogo.png')}}" alt="AdminLTE Logo" class="brand-image opacity-75 shadow" />
             @endif

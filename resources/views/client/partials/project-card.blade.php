@@ -1,6 +1,6 @@
 <article class="project-card">
     <a class="project-card__image" href="{{ route('client.project_detail',$project['slug']) }}">
-        <img src="{{ asset(env('UPLOAD_URL') . '/projects/' . basename($project['image'])) }}" alt="{{ $project['title'] }}">
+        <img src="{{ asset(config('app.upload_url') . '/projects/' . basename($project['image'])) }}" alt="{{ $project['title'] }}">
     </a>
     <div class="project-card__body">
         <p class="project-card__eyebrow">Dự án</p>

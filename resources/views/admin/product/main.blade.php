@@ -38,7 +38,7 @@
                                     <label class="form-label">Hình ảnh sản phẩm</label>
                                     <input type="file" class="form-control mb-3" name="image" id="imageUpload" accept="image/*">
                                     <div class="imageContent">
-                                        <img id="imageContent" src="@if (isset($product) && !empty($product->image)){{ asset(env('UPLOAD_URL') . '/products/' . basename($product->image)) }}@else{{asset('library/admin/default-image.png')}}@endif" alt="Image preview" style="max-width: 100%; max-height: 200px;">
+                                        <img id="imageContent" src="@if (isset($product) && !empty($product->image)){{ asset(config('app.upload_url') . '/products/' . basename($product->image)) }}@else{{asset('library/admin/default-image.png')}}@endif" alt="Image preview" style="max-width: 100%; max-height: 200px;">
                                     </div>
                                 </div>
                             </div>
@@ -77,7 +77,7 @@
                                             <div class="d-flex flex-wrap justify-content-start align-items-start gap-2">
                                                 @foreach ($product->productImages as $item)
                                                     <div class="list-image">
-                                                        <img src="{{ asset(env('UPLOAD_URL') . '/products/' . basename($item->image)) }}" alt="{{$product->name}}">
+                                                        <img src="{{ asset(config('app.upload_url') . '/products/' . basename($item->image)) }}" alt="{{$product->name}}">
                                                         <i class="fa-solid fa-xmark" onclick="deletePhoto({{$item->id}},'{{route('delete_product_image')}}')"></i>
                                                     </div>
                                                 @endforeach
