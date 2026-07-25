@@ -35,7 +35,7 @@
                                     <input type="text" class="form-control" name="name" value="@if (isset($product)){{$product->name}}@endif">
                                 </div>
                                 <div class="mb-3">
-                                    <label class="form-label">Hình ảnh sản phẩm</label>
+                                    <label class="form-label">Hình ảnh sản phẩm <font style="color: red;">(500 x 500)</font></label>
                                     <input type="file" class="form-control mb-3" name="image" id="imageUpload" accept="image/*">
                                     <div class="imageContent">
                                         <img id="imageContent" src="@if (isset($product) && !empty($product->image)){{ asset(config('app.upload_url') . '/products/' . basename($product->image)) }}@else{{asset('library/admin/default-image.png')}}@endif" alt="Image preview" style="max-width: 100%; max-height: 200px;">
@@ -68,7 +68,7 @@
                                         <input type="text" class="form-control currency-input" name="discount" value="@if (isset($product) && $product->discount > 0){{number_format($product->discount, 0, ',', '.')}}@endif" placeholder="0">
                                     </div>
                                     <div class="col-12 mb-3">
-                                        <label class="form-label">Hình ảnh đính kèm</label>
+                                        <label class="form-label">Hình ảnh đính kèm <font style="color: red;">(500 x 500)</font></label>
                                         <input type="file" name="productImage[]" id="imageUploads" class="form-control mb-3" multiple accept="image/*">
                                         <div id="previewImageUploads"></div>
                                     </div>

@@ -39,10 +39,17 @@
                                     <input type="text" class="form-control mb-3" name="title" value="@if (isset($slider)){{$slider->title}}@endif">
                                 </div>
                                 <div class="mb-3">
-                                    <label class="form-label">Hình ảnh</label>
+                                    <label class="form-label">Hình ảnh laptop <font style="color: red;">(1920 x 1080)</font></label>
                                     <input type="file" class="form-control mb-3" name="image" id="imageUpload" accept="image/*">
                                     <div class="imageContent">
                                         <img id="imageContent" src="@if (isset($slider) && !empty($slider->image)){{ asset(config('app.upload_url') . '/sliders/' . basename($slider->image)) }}@else{{asset('library/admin/default-image.png')}}@endif" alt="Image preview" style="max-width: 100%; max-height: 300px;">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Hình ảnh mobile <font style="color: red;">(750 × 938)</font></label>
+                                    <input type="file" class="form-control mb-3" name="image_mobile" id="imageMobileUpload" accept="image/*">
+                                    <div class="imageMobileContent">
+                                        <img id="imageMobileContent" src="@if (isset($slider) && !empty($slider->image_mobile)){{ asset(config('app.upload_url') . '/sliders/' . basename($slider->image_mobile)) }}@else{{asset('library/admin/default-image.png')}}@endif" alt="Image preview" style="max-width: 100%; max-height: 200px;">
                                     </div>
                                 </div>
                             </div>

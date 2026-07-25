@@ -36,7 +36,7 @@
                                 </div>
                             </div>
                             <div class="col-12 col-md-6 mb-3">
-                                <label class="form-label">Hình ảnh</label>
+                                <label class="form-label">Hình ảnh <font style="color: red;">(1080 x 660)</font></label>
                                 <input type="file" class="form-control mb-3" name="image" id="imageUpload" accept="image/*">
                                 <div class="imageContent">
                                     <img id="imageContent" src="@if (isset($project) && !empty($project->image)){{ asset(config('app.upload_url') . '/projects/' . basename($project->image)) }}@else{{asset('library/admin/default-image.png')}}@endif" alt="Image preview" style="max-width: 100%; max-height: 200px;">

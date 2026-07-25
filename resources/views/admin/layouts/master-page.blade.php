@@ -133,6 +133,22 @@
                     });
                 }
 
+                if ($('#imageMobileUpload').length) {
+                    document.getElementById('imageMobileUpload').addEventListener('change', function(event) {
+                        const file = event.target.files[0];
+                        if (file) {
+                            const reader = new FileReader();
+                            reader.onload = function(e) {
+                                const imageUrl = e.target.result;
+                                const imgElement = document.getElementById('imageMobileContent'); 
+                                imgElement.src = imageUrl; 
+                                imgElement.style.display = 'block';
+                            }
+                            reader.readAsDataURL(file);
+                        }
+                    });
+                }
+
                 if ($('#submitForm').length) {
                     let urlSubmit = $('#submitForm').data('url-submit');
                     let urlComplete = $('#submitForm').data('url-complete');

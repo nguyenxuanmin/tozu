@@ -44,14 +44,14 @@
                             </div>
                             <div class="col-12 col-md-6">
                                 <div class="mb-3">
-                                    <label for="logo" class="form-label">Logo</label>
+                                    <label for="logo" class="form-label">Logo <font style="color: red;">(1200 × 400)</font></label>
                                     <input type="file" class="form-control mb-3" name="logo" id="logo" accept="image/*">
                                     <div class="logoContent">
                                         <img id="logoContent" src="@if (!empty($company->logo)){{ asset(config('app.upload_url') . '/company/logo/' . basename($company->logo)) }}@else{{asset('library/admin/default-image.png')}}@endif" alt="Logo preview" style="max-width: 100%; max-height: 150px;">
                                     </div>
                                 </div>
                                 <div class="mb-3">
-                                    <label for="favicon" class="form-label">Favicon</label>
+                                    <label for="favicon" class="form-label">Favicon <font style="color: red;">(60 x 60)</font></label>
                                     <input type="file" class="form-control mb-3" name="favicon" id="favicon" accept="image/*">
                                     <div class="faviconContent">
                                         <img id="faviconContent" src="@if (!empty($company->favicon)){{ asset(config('app.upload_url') . '/company/favicon/' . basename($company->favicon)) }}@else{{asset('library/admin/default-image.png')}}@endif" alt="Favicon preview" style="max-width: 100%; max-height: 100px;">

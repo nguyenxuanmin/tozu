@@ -48,6 +48,11 @@ class SliderController extends Controller
         }else{
             $image = "";
         }
+         if (isset($_FILES["image_mobile"])) {
+            $imageMobile = $_FILES["image_mobile"]["name"];
+        }else{
+            $imageMobile = "";
+        }
         $action = $request->action;
 
         if($action == "edit"){
@@ -83,9 +88,32 @@ class SliderController extends Controller
         }else{
             $image = $slider->image;
         }
+
+        if (!empty($imageMobile)) {
+            if($action == "edit"){
+                if (app()->environment('local')) {
+                    $imagePath = public_path('storage/sliders/' . $slider->image_mobile);
+                } else {
+                    $imagePath = rtrim(env('SHARED_UPLOAD_PATH'), '/') . '/sliders/' . $slider->image_mobile;
+                }
+                if (file_exists($imagePath) && is_file($imagePath)) {
+                    unlink($imagePath);
+                }
+            }
+            $messageError = $this->adminService->generateImage($_FILES["image_mobile"],'sliders');
+            if($messageError != ""){
+                return response()->json([
+                    'success' => false,
+                    'message' => $messageError
+                ]);
+            }
+        }else{
+            $imageMobile = $slider->image_mobile;
+        }
         
         $slider->title = $title;
         $slider->image = $image;
+        $slider->image_mobile = $imageMobile;
         $slider->save();
 
         return response()->json([

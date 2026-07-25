@@ -8,7 +8,12 @@
             <div class="my-slider">
                 @foreach ($sliders as $slider)
                     <div class="item-slider">
-                        <img src="{{ asset(config('app.upload_url') . '/sliders/' . basename($slider->image)) }}" alt="{{ $slider['title'] }}">
+                        <picture>
+                            <source media="(max-width:768px)"
+                                    srcset="{{ asset(config('app.upload_url') . '/sliders/' . basename($slider->image_mobile)) }}">
+                            <img src="{{ asset(config('app.upload_url') . '/sliders/' . basename($slider->image)) }}"
+                                alt="{{ $slider['title'] }}">
+                        </picture>
                     </div>
                 @endforeach
             </div>
