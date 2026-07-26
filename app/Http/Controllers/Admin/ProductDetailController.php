@@ -12,7 +12,10 @@ class ProductDetailController extends Controller
     public function show($id){
         $product = Product::find($id);
         $titlePage = "Thông số kỹ thuật";
-        $productDetail = ProductDetail::where('product_id',$product->id)->get();
+        $productDetail = ProductDetail::where('product_id',$product->id)
+            ->orderBy('sort_order', 'asc')
+            ->orderBy('created_at', 'asc')
+            ->get();
         return view('admin.product-detail.main',[
             'titlePage' => $titlePage,
             'product' => $product,
@@ -23,11 +26,13 @@ class ProductDetailController extends Controller
     public function save(Request $request){
         $productId = $request->product_id;
         $countProductDetail = $request->countProductDetail;
+        $sttProductDetails = $request->input('sttProductDetail');
         $idProductDetails = $request->input('idProductDetail');
         $titleProductDetails = $request->input('titleProductDetail');
         $descProductDetails = $request->input('descProductDetail');
 
         for ($i=0; $i < $countProductDetail; $i++) {
+            $sttProductDetail = trim($sttProductDetails[$i]);
             $titleProductDetail = trim($titleProductDetails[$i]);
             $descProductDetail = trim($descProductDetails[$i]);
             $idProductDetail = $idProductDetails[$i];
@@ -38,6 +43,7 @@ class ProductDetailController extends Controller
                     $productDetail = new ProductDetail();
                 }
 
+                $productDetail->sort_order = $sttProductDetail;
                 $productDetail->title = $titleProductDetail;
                 $productDetail->description = $descProductDetail;
                 $productDetail->product_id = $productId;

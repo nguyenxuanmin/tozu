@@ -43,20 +43,26 @@
                                     <div class="card-body">
                                         <div id="productDetailRows">
                                             <div class="row mb-2 product-detail-row">
-                                                <div class="col-5">
+                                                <div class="col-2">
+                                                    <label class="form-label">Số thứ tự</label>
+                                                </div>
+                                                <div class="col-4">
                                                     <label class="form-label">Thông số</label>
                                                 </div>
-                                                <div class="col-6">
+                                                <div class="col-5">
                                                     <label class="form-label">Chi tiết</label>
                                                 </div>
                                                 <div class="col-1"></div>
                                             </div>
                                             @if (count($productDetail) <= 0)
                                                 <div class="row mb-2 product-detail-row">
-                                                    <div class="col-5">
+                                                    <div class="col-2">
+                                                        <input type="number" class="form-control" name="sttProductDetail[]" value="1" min='1'>
+                                                    </div>
+                                                    <div class="col-4">
                                                         <input type="text" class="form-control" name="titleProductDetail[]" value="">
                                                     </div>
-                                                    <div class="col-6">
+                                                    <div class="col-5">
                                                         <input type="text" class="form-control" name="descProductDetail[]" value="">
                                                     </div>
                                                     <div class="col-1">
@@ -64,12 +70,15 @@
                                                     </div>
                                                 </div>
                                             @else
-                                                @foreach ($productDetail as $item)
+                                                @foreach ($productDetail as $key => $item)
                                                     <div class="row mb-2 product-detail-row">
-                                                        <div class="col-5">
+                                                        <div class="col-2">
+                                                            <input type="number" class="form-control" name="sttProductDetail[]" value="@if($item->sort_order > 0){{$item->sort_order}}@else{{$key}}@endif" min='1'>
+                                                        </div>
+                                                        <div class="col-4">
                                                             <input type="text" class="form-control" name="titleProductDetail[]" value="{{$item->title}}">
                                                         </div>
-                                                        <div class="col-6">
+                                                        <div class="col-5">
                                                             <input type="text" class="form-control" name="descProductDetail[]" value="{{$item->description}}">
                                                         </div>
                                                         <div class="col-1">
@@ -107,10 +116,13 @@
             const row = document.createElement('div');
             row.className = 'row mb-2 product-detail-row';
             row.innerHTML = `
-                <div class="col-5">
+                <div class="col-2">
+                    <input type="number" class="form-control" name="sttProductDetail[]" value="${countProductDetail}" min='1'>
+                </div>
+                <div class="col-4">
                     <input type="text" class="form-control" name="titleProductDetail[]" value="">
                 </div>
-                <div class="col-6">
+                <div class="col-5">
                     <input type="text" class="form-control" name="descProductDetail[]" value="">
                 </div>
                 <div class="col-1">
@@ -121,5 +133,13 @@
             container.appendChild(row);
             document.getElementById('countProductDetail').value = countProductDetail;
         }
+
+        $(document).on('blur', 'input[name="sttProductDetail[]"]', function () {
+            let value = parseInt($(this).val(), 10);
+
+            if (isNaN(value) || value < 1) {
+                $(this).val(1);
+            }
+        });
     </script>
 @endsection
