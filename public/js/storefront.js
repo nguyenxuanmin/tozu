@@ -37,11 +37,20 @@
     function setupGallery() {
         document.querySelectorAll("[data-gallery]").forEach((gallery) => {
             const mainImage = gallery.querySelector("[data-gallery-main]");
-            gallery.querySelectorAll("[data-gallery-thumb]").forEach((thumb) => {
+            const thumbs = gallery.querySelectorAll("[data-gallery-thumb]");
+
+            if (!mainImage || thumbs.length === 0) {
+                return;
+            }
+
+            thumbs.forEach((thumb) => {
                 thumb.addEventListener("click", () => {
                     mainImage.src = thumb.dataset.galleryThumb;
+                    thumbs.forEach((item) => item.classList.toggle("is-active", item === thumb));
                 });
             });
+
+            thumbs[0].classList.add("is-active");
         });
     }
 
