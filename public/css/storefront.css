@@ -1636,7 +1636,7 @@ main {
     }
 
     .item-slider{
-        height: 480px;
+        height: auto;
     }
 
     .product-gallery__thumbs{
@@ -1682,9 +1682,5 @@ main {
     .page-hero {
         min-height: 300px;
         padding-top: 120px;
-    }
-
-    .item-slider{
-        height: 360px;
     }
 }
