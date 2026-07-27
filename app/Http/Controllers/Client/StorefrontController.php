@@ -28,7 +28,7 @@ class StorefrontController extends Controller
     {
         $company = Company::first();
         $about = About::first();
-        $this->email = 'xuanmin9999@gmail.com';
+        $this->email = 'tozu.vn@gmail.com';
         $this->titleSeo = $company->name;
         $this->descSeo = $about->description;
         $this->imageSeo = asset(config('app.upload_url') . '/company/logo/' . basename($company->logo)) ;
