@@ -17,6 +17,10 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Contact;
 use App\Models\Subscriber;
+use App\Mail\ContactMail;
+use App\Mail\OrderMail;
+use App\Mail\SubscriberMail;
+use Illuminate\Support\Facades\Mail;
 
 class StorefrontController extends Controller
 {
@@ -24,6 +28,7 @@ class StorefrontController extends Controller
     {
         $company = Company::first();
         $about = About::first();
+        $this->email = $company->email;
         $this->titleSeo = $company->name;
         $this->descSeo = $about->description;
         $this->imageSeo = asset(config('app.upload_url') . '/company/logo/' . basename($company->logo)) ;
@@ -203,12 +208,44 @@ class StorefrontController extends Controller
             }
         }
 
+        if (empty($email)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Email không được để trống.'
+            ]);
+        }else{
+            $validator = Validator::make($request->all(), [
+                'email' => [
+                    'email:rfc,dns'
+                ]
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Email không đúng định dạng.'
+                ]);
+            }
+        }
+
         if (empty($address)) {
             return response()->json([
                 'success' => false,
                 'message' => 'Địa chỉ không được để trống.'
             ]);
         }
+
+        $data = [
+            'code' => $code,
+            'name' => $name,
+            'phone' => $phone,
+            'email' => $email,
+            'city' => $city,
+            'address' => $address,
+            'total' => $total,
+            'note' => $note,
+        ];
+        Mail::to($this->email)->send(new OrderMail($data));
 
         $order = new Order();
         $order->code = $code;
@@ -347,6 +384,37 @@ class StorefrontController extends Controller
             }
         }
 
+        if (empty($email)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Email không được để trống.'
+            ]);
+        }else{
+            $validator = Validator::make($request->all(), [
+                'email' => [
+                    'email:rfc,dns'
+                ]
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Email không đúng định dạng.'
+                ]);
+            }
+        }
+
+        $productName = Product::find($productId)?->name;
+        $data = [
+            'name' => $name,
+            'phone' => $phone,
+            'email' => $email,
+            'product' => $productName,
+            'note' => $note,
+        ];
+
+        Mail::to($this->email)->send(new ContactMail($data));
+
         $contact = new Contact();
         $contact->name = $name;
         $contact->phone = $phone;
@@ -392,6 +460,11 @@ class StorefrontController extends Controller
                 'message' => 'Email đã được đăng ký.'
             ]);
         }
+
+        $data = [
+            'email' => $email,
+        ];
+        Mail::to($this->email)->send(new SubscriberMail($data));
 
         $subscriber = new Subscriber();
         $subscriber->email = $email;

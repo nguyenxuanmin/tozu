@@ -1,0 +1,1 @@
+<p><b>Email đăng ký nhận tin:</b> {{ $subscriber['email'] }}</p>
