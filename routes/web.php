@@ -52,6 +52,7 @@ Route::group(['middleware' => [SystemAuth::class]], function () {
         Route::get('/product/product-detail/{id}', [ProductDetailController::class, 'show'])->name('product_detail');
         Route::post('/product/save-product-detail', [ProductDetailController::class, 'save'])->name('save_product_detail');
         Route::post('/product/delete-product-detail', [ProductDetailController::class, 'delete'])->name('delete_product_detail');
+        Route::get('/product/copy/{id}', [ProductController::class, 'copy'])->name('copy_product');
         // Dự án
         Route::get('/project', [ProjectController::class, 'show'])->name('list_project');
         Route::get('/project/add', [ProjectController::class, 'add'])->name('add_project');

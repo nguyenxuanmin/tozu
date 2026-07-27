@@ -9,6 +9,7 @@ use App\Services\AdminService;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\ProductImage;
+use App\Models\ProductDetail;
 
 class ProductController extends Controller
 {
@@ -40,6 +41,21 @@ class ProductController extends Controller
         $titlePage = "Sửa sản phẩm";
         $action = "edit";
         $product = Product::with(['productImages'])->find($id);
+        $categories = Category::orderBy('name','asc')->get();
+        return view('admin.product.main',[
+            'titlePage' => $titlePage,
+            'action' => $action,
+            'product' => $product,
+            'categories' => $categories
+        ]);
+    }
+
+    public function copy($id){
+        $titlePage = "Thêm sản phẩm";
+        $action = "copy";
+        $product = Product::with(['productImages'])->find($id);
+        $product->code = $product->code . ' Copy';
+        $product->name = $product->name . ' Copy';
         $categories = Category::orderBy('name','asc')->get();
         return view('admin.product.main',[
             'titlePage' => $titlePage,
@@ -113,24 +129,51 @@ class ProductController extends Controller
             $product = new Product();
         }
 
-        if (!empty($image)) {
-            if (app()->environment('local')) {
-                $imagePath = public_path('storage/products/' . $product->image);
-            } else {
-                $imagePath = rtrim(env('SHARED_UPLOAD_PATH'), '/') . '/products/' . $product->image;
-            }
-            if (file_exists($imagePath) && is_file($imagePath)) {
-                unlink($imagePath);
-            }
-            $messageError = $this->adminService->generateImage($_FILES["image"],'products');
-            if($messageError != ""){
-                return response()->json([
-                    'success' => false,
-                    'message' => $messageError
-                ]);
+        if($action == "copy"){
+            $productCopy = Product::find($request->id);
+            if (!empty($image)) {
+                $messageError = $this->adminService->generateImage($_FILES["image"],'products');
+                if($messageError != ""){
+                    return response()->json([
+                        'success' => false,
+                        'message' => $messageError
+                    ]);
+                }
+            }else{
+                if (app()->environment('local')) {
+                    $uploadDir = public_path('storage/products/');
+                } else {
+                    $uploadDir = rtrim(env('SHARED_UPLOAD_PATH'), '/') . '/products/';
+                }
+                $oldPath = $uploadDir . $productCopy->image;
+                $extension = pathinfo($productCopy->image, PATHINFO_EXTENSION);
+                $newImage = 'copy_' . $productCopy->image . '.' . $extension;
+                $newPath = $uploadDir . $newImage;
+                if (file_exists($oldPath)) {
+                    copy($oldPath, $newPath);
+                }
+                $image = $newImage;
             }
         }else{
-            $image = $product->image;
+            if (!empty($image)) {
+                if (app()->environment('local')) {
+                    $imagePath = public_path('storage/products/' . $product->image);
+                } else {
+                    $imagePath = rtrim(env('SHARED_UPLOAD_PATH'), '/') . '/products/' . $product->image;
+                }
+                if (file_exists($imagePath) && is_file($imagePath)) {
+                    unlink($imagePath);
+                }
+                $messageError = $this->adminService->generateImage($_FILES["image"],'products');
+                if($messageError != ""){
+                    return response()->json([
+                        'success' => false,
+                        'message' => $messageError
+                    ]);
+                }
+            }else{
+                $image = $product->image;
+            }
         }
         
         $product->code = $code;
@@ -165,6 +208,17 @@ class ProductController extends Controller
                     $fileProductImage->product_id = $product->id;
                     $fileProductImage->save();
                 }
+            }
+        }
+
+        if($action == 'copy'){
+            foreach ($productCopy->productDetails as $item) {
+                $productDetail = new ProductDetail();
+                $productDetail->sort_order = $item->sort_order;
+                $productDetail->title = $item->title;
+                $productDetail->description = $item->description;
+                $productDetail->product_id = $product->id;
+                $productDetail->save();
             }
         }
 

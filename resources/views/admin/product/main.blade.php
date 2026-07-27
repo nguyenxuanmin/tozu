@@ -28,7 +28,7 @@
                             <div class="col-12 col-md-6">
                                 <div class="mb-3">
                                     <label class="form-label">Mã sản phẩm</label>
-                                    <input type="text" class="form-control" name="code" value="@if (isset($product)){{$product->code}}@endif">
+                                    <input type="text" class="form-control" name="code" value="@if (isset($product)){{$product->code}}@endif" @if($action == 'edit') readonly @endif>
                                 </div>
                                 <div class="mb-3">
                                     <label class="form-label">Tên sản phẩm</label>
@@ -73,7 +73,7 @@
                                         <div id="previewImageUploads"></div>
                                     </div>
                                     <div class="col-12 mb-3">
-                                        @if (isset($product))
+                                        @if (isset($product) && $action != 'copy')
                                             <div class="d-flex flex-wrap justify-content-start align-items-start gap-2">
                                                 @foreach ($product->productImages as $item)
                                                     <div class="list-image">
@@ -91,7 +91,7 @@
                                 <textarea name="content" id="contentSummernote">@if (isset($product)){{$product->content}}@endif</textarea>
                             </div>
                             <div class="col-12 mb-3 text-end">
-                                @if ($action == 'add')
+                                @if ($action == 'add' || $action == 'copy')
                                     <button class="btn btn-primary">Thêm</button>
                                 @else
                                     <button class="btn btn-info">Cập nhật</button>
