@@ -105,7 +105,7 @@
                                                         </div>
                                                         <div class="col-1"></div>
                                                     </div>
-                                                    @if (!isset($product) || (isset($product) && count($product->productDetails) <= 0))
+                                                    @if (!isset($product) || (isset($product) && count($product->productDetails) <= 0) || $action == 'copy')
                                                         <div class="row mb-2 product-detail-row">
                                                             <div class="col-2">
                                                                 <input type="number" class="form-control stt" name="sttProductDetail[]" value="1" min='1'>
@@ -162,7 +162,7 @@
                     </div>  
                     <input type="hidden" name="action" value="{{$action}}">
                     <input type="hidden" name="id" value="@if (isset($product)){{$product->id}}@endif">
-                    <input type="hidden" name="countProductDetail" id="countProductDetail" value="@if(isset($product) && count($product->productDetails) > 0){{count($product->productDetails)}}@else{{1}}@endif">
+                    <input type="hidden" name="countProductDetail" id="countProductDetail" value="@if(isset($product) && count($product->productDetails) > 0 && $action != 'copy'){{count($product->productDetails)}}@else{{1}}@endif">
                     <input type="hidden" name="countProductImage" id="countProductImage" value="@if(isset($product) && count($product->productImages) > 0 && $action != 'copy'){{count($product->productImages)}}@else{{0}}@endif">
                 </form>
             </div>

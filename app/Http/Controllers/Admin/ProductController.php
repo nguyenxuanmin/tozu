@@ -19,7 +19,7 @@ class ProductController extends Controller
     }
 
     public function show(){
-        $products = Product::with(['category'])->orderBy('code','desc')->paginate(20);
+        $products = Product::with(['category'])->orderBy('created_at','desc')->paginate(20);
         return view('admin.product.list',[
             'products' => $products,
             'infoSearch' => ''
@@ -192,34 +192,36 @@ class ProductController extends Controller
         $product->price = $price;
         $product->discount = $discount;
         $product->save();
+        
+        if (isset($idProductImages)) {
+            foreach ($idProductImages as $key => $item) {
+                if (isset($item)) {
+                    $fileProductImage = ProductImage::find($item);
+                }else{
+                    $fileProductImage = new ProductImage();
+                    $file = $productImages[$key];
+                    if ($file->isValid()) {
+                        $nameFile = $file->getClientOriginalName();
+                        $typeFile = $file->getClientOriginalExtension();
+                        $nameOnly = pathinfo($nameFile, PATHINFO_FILENAME);
+                        $newNameFile = time() . '_' . $nameOnly . '.' . $typeFile;
+                        if (app()->environment('local')) {
+                            $uploadDir = public_path('storage/products/');
+                        } else {
+                            $uploadDir = rtrim(env('SHARED_UPLOAD_PATH'), '/') . '/products/';
 
-        foreach ($idProductImages as $key => $item) {
-            if (isset($item)) {
-                $fileProductImage = ProductImage::find($item);
-            }else{
-                $fileProductImage = new ProductImage();
-                $file = $productImages[$key];
-                if ($file->isValid()) {
-                    $nameFile = $file->getClientOriginalName();
-                    $typeFile = $file->getClientOriginalExtension();
-                    $nameOnly = pathinfo($nameFile, PATHINFO_FILENAME);
-                    $newNameFile = time() . '_' . $nameOnly . '.' . $typeFile;
-                    if (app()->environment('local')) {
-                        $uploadDir = public_path('storage/products/');
-                    } else {
-                        $uploadDir = rtrim(env('SHARED_UPLOAD_PATH'), '/') . '/products/';
-
+                        }
+                        if (!file_exists($uploadDir)) {
+                            mkdir($uploadDir, 0777, true);
+                        }
+                        $file->move($uploadDir, $newNameFile);
+                        $fileProductImage->image = $newNameFile;
                     }
-                    if (!file_exists($uploadDir)) {
-                        mkdir($uploadDir, 0777, true);
-                    }
-                    $file->move($uploadDir, $newNameFile);
-                    $fileProductImage->image = $newNameFile;
                 }
+                $fileProductImage->sort_order = trim($sttProductImages[$key]);
+                $fileProductImage->product_id = $product->id;
+                $fileProductImage->save();
             }
-            $fileProductImage->sort_order = trim($sttProductImages[$key]);
-            $fileProductImage->product_id = $product->id;
-            $fileProductImage->save();
         }
 
         for ($i=0; $i < $countProductDetail; $i++) {
@@ -280,7 +282,7 @@ class ProductController extends Controller
         $products = Product::with(['category'])
         ->where('name','LIKE','%'.$infoSearch.'%')
         ->orWhere('code','LIKE','%'.$infoSearch.'%')
-        ->orderBy('code','desc')->paginate(20);
+        ->orderBy('created_at','desc')->paginate(20);
 
         return view('admin.product.list',[
             'infoSearch' => $infoSearch,
