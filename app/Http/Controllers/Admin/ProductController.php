@@ -191,7 +191,7 @@ class ProductController extends Controller
         $product->image = $image;
         $product->price = $price;
         $product->discount = $discount;
-        // $product->save();
+        $product->save();
 
         foreach ($idProductImages as $key => $item) {
             if (isset($item)) {
