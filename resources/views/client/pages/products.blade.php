@@ -10,10 +10,11 @@
     <section class="section-space">
         <div class="wrap-content">
             <div class="catalog-main">
-                <form class="catalog-toolbar" action="{{ route('client.products') }}" method="get">
+                <form class="catalog-toolbar" action="{{ url()->current() }}" method="get">
                     <input type="search" name="keyword" value="{{ $keyword }}" placeholder="Tìm theo tên hoặc mã sản phẩm">
                     <input type="hidden" name="category" value="{{ $activeCategory }}">
-                    <select name="sort" aria-label="Sắp xếp">
+                    <input type="hidden" name="type" value="{{ $type }}">
+                    <select name="sort">
                         <option value="" {{ $sort === '' ? 'selected' : '' }}>Sắp xếp mặc định</option>
                         <option value="new" {{ $sort === 'new' ? 'selected' : '' }}>Mới nhất</option>
                         <option value="price-up" {{ $sort === 'price-up' ? 'selected' : '' }}>Giá tăng dần</option>

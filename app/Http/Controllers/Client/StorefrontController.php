@@ -72,8 +72,24 @@ class StorefrontController extends Controller
         $keyword = trim((string) $request->query('keyword', ''));
         $category = trim((string) $request->query('category', ''));
         $sort = trim((string) $request->query('sort', ''));
+        $type = trim((string) $request->query('type', ''));
 
         $productsQuery = Product::with('category');
+        if ($type !== '') {
+            $productsQuery->whereHas('category', function ($query) use ($type) {
+                $query->where('type', $type);
+            });
+
+            switch ($type) {
+                case 'bathroom':
+                    $title = 'Thiết bị phòng tắm';
+                    break;
+
+                case 'kitchen':
+                    $title = 'Thiết bị nhà bếp';
+                    break;
+            }
+        }
 
         if ($keyword !== '') {
             $productsQuery->where(function ($query) use ($keyword) {
@@ -83,23 +99,32 @@ class StorefrontController extends Controller
         }
 
         if ($category !== '') {
-            $categoryData = Category::where('slug', $category)->firstOrFail();
-            $title = $categoryData->name;
-            if ($categoryData) {
-                $productsQuery->where('category_id', $categoryData->id);
+            $categoryData = Category::where('slug', $category);
+
+            if ($type !== '') {
+                $categoryData->where('type', $type);
             }
+
+            $categoryData = $categoryData->firstOrFail();
+
+            $title = $categoryData->name;
+
+            $productsQuery->where('category_id', $categoryData->id);
         }
 
         switch ($sort) {
             case 'new':
                 $productsQuery->orderBy('created_at', 'desc');
                 break;
+
             case 'price-up':
                 $productsQuery->orderByRaw('CASE WHEN discount > 0 AND discount < price THEN discount ELSE price END DESC');
                 break;
+
             case 'price-down':
                 $productsQuery->orderByRaw('CASE WHEN discount > 0 AND discount < price THEN discount ELSE price END ASC');
                 break;
+
             default:
                 $productsQuery->orderBy('name', 'asc');
                 break;
@@ -112,6 +137,7 @@ class StorefrontController extends Controller
             'keyword' => $keyword,
             'activeCategory' => $category,
             'sort' => $sort,
+            'type' => $type,
             'title' => $title,
             'titleSeo' => $this->titleSeo . ' | ' . $title,
             'descSeo' => $this->descSeo,

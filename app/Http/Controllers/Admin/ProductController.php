@@ -40,7 +40,7 @@ class ProductController extends Controller
     public function edit($id){
         $titlePage = "Sửa sản phẩm";
         $action = "edit";
-        $product = Product::with(['productImages'])->find($id);
+        $product = Product::with(['productImages','productDetails'])->find($id);
         $categories = Category::orderBy('name','asc')->get();
         return view('admin.product.main',[
             'titlePage' => $titlePage,
@@ -79,7 +79,14 @@ class ProductController extends Controller
         }else{
             $image = "";
         }
+        $idProductImages = $request->input('idProductImage');
+        $sttProductImages = $request->input('sttProductImage');
         $productImages = $request->file('productImage');
+        $countProductDetail = $request->countProductDetail;
+        $sttProductDetails = $request->input('sttProductDetail');
+        $idProductDetails = $request->input('idProductDetail');
+        $titleProductDetails = $request->input('titleProductDetail');
+        $descProductDetails = $request->input('descProductDetail');
         
         if (empty($code)) {
             return response()->json([
@@ -184,10 +191,14 @@ class ProductController extends Controller
         $product->image = $image;
         $product->price = $price;
         $product->discount = $discount;
-        $product->save();
-        
-        if(!empty($productImages)){
-            foreach ($productImages as $file) {
+        // $product->save();
+
+        foreach ($idProductImages as $key => $item) {
+            if (isset($item)) {
+                $fileProductImage = ProductImage::find($item);
+            }else{
+                $fileProductImage = new ProductImage();
+                $file = $productImages[$key];
                 if ($file->isValid()) {
                     $nameFile = $file->getClientOriginalName();
                     $typeFile = $file->getClientOriginalExtension();
@@ -203,20 +214,29 @@ class ProductController extends Controller
                         mkdir($uploadDir, 0777, true);
                     }
                     $file->move($uploadDir, $newNameFile);
-                    $fileProductImage = new ProductImage();
                     $fileProductImage->image = $newNameFile;
-                    $fileProductImage->product_id = $product->id;
-                    $fileProductImage->save();
                 }
             }
+            $fileProductImage->sort_order = trim($sttProductImages[$key]);
+            $fileProductImage->product_id = $product->id;
+            $fileProductImage->save();
         }
 
-        if($action == 'copy'){
-            foreach ($productCopy->productDetails as $item) {
-                $productDetail = new ProductDetail();
-                $productDetail->sort_order = $item->sort_order;
-                $productDetail->title = $item->title;
-                $productDetail->description = $item->description;
+        for ($i=0; $i < $countProductDetail; $i++) {
+            $sttProductDetail = trim($sttProductDetails[$i]);
+            $titleProductDetail = trim($titleProductDetails[$i]);
+            $descProductDetail = trim($descProductDetails[$i]);
+            $idProductDetail = $idProductDetails[$i];
+            if (!empty($titleProductDetail) && !empty($descProductDetail)) {
+                if (!empty($idProductDetail)) {
+                    $productDetail = ProductDetail::find($idProductDetail);
+                }else{
+                    $productDetail = new ProductDetail();
+                }
+
+                $productDetail->sort_order = $sttProductDetail;
+                $productDetail->title = $titleProductDetail;
+                $productDetail->description = $descProductDetail;
                 $productDetail->product_id = $product->id;
                 $productDetail->save();
             }

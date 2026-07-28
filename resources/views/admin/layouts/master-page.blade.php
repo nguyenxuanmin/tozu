@@ -28,6 +28,7 @@
                 border: 1px solid #ccc;
                 object-fit: cover;
                 border-radius: 5px;
+                margin-bottom: 5px;
             }
             .list-image i{
                 position: absolute;
@@ -89,31 +90,6 @@
                         let value = $(this).val().replace(/[^0-9]/g, '');
                         let formatted = value.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
                         $(this).val(formatted);
-                    });
-                }
-
-                if ($('#imageUploads').length) {
-                    $('#imageUploads').on('change', function (event) {
-                        const preview = $('#previewImageUploads');
-                        preview.empty();
-                        const files = event.target.files;
-                        $.each(files, function (i, file) {
-                            const reader = new FileReader();
-                            reader.onload = function (e) {
-                                const img = $('<img>')
-                                .attr('src', e.target.result)
-                                .css({
-                                    width: '100px',
-                                    height: 'auto',
-                                    margin: '5px',
-                                    border: '1px solid #ccc',
-                                    'object-fit': 'cover',
-                                    'border-radius': '5px'
-                                });
-                                preview.append(img);
-                            };
-                            reader.readAsDataURL(file);
-                        });
                     });
                 }
 

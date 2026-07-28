@@ -1,16 +1,30 @@
 @php 
     $cartCount = 0;
-    $children = [];
-    foreach ($categories as $category) {
-        $children[] = [
+    $kitchenChildren = [];
+    $bathroomChildren = [];
+    foreach ($categories->where('type', 'kitchen') as $category) {
+        $kitchenChildren[] = [
             'label' => $category->name,
-            'url' => route('client.products', ['category' => $category->slug]),
+            'url' => route('client.products', [
+                'type' => 'kitchen',
+                'category' => $category->slug,
+            ]),
+        ];
+    }
+    foreach ($categories->where('type', 'bathroom') as $category) {
+        $bathroomChildren[] = [
+            'label' => $category->name,
+            'url' => route('client.products', [
+                'type' => 'bathroom',
+                'category' => $category->slug,
+            ]),
         ];
     }
     $navItems = [
         ['label' => 'Trang chủ', 'route' => 'index'],
         ['label' => 'Giới thiệu', 'route' => 'client.about'],
-        ['label' => 'Sản phẩm', 'route' => 'client.products', 'children' => $children],
+        ['label' => 'Thiết bị phòng tắm', 'route' => 'client.products', 'params' => ['type' => 'bathroom'], 'children' => $bathroomChildren],
+        ['label' => 'Thiết bị nhà bếp', 'route' => 'client.products', 'params' => ['type' => 'kitchen'], 'children' => $kitchenChildren],
         ['label' => 'Dự án', 'route' => 'client.projects'],
         ['label' => 'Tin tức', 'route' => 'client.news'],
         ['label' => 'Liên hệ', 'route' => 'client.contact'],
@@ -51,13 +65,26 @@
         <ul class="wrap-content nav-list">
             @foreach ($navItems as $item)
                 @php
-                    $isActive = request()->routeIs($item['route'])
-                        || (isset($item['children']) && request()->routeIs('client.product_detail'))
-                        || ($item['route'] === 'client.projects' && request()->routeIs('client.project_detail'))
-                        || ($item['route'] === 'client.news' && request()->routeIs('client.article_detail'));
+                    $currentType = request()->query('type');
+
+                    if (request()->routeIs('client.product_detail')) {
+                        $currentType = optional($product->category)->type;
+                    }
+
+                    $isActive =
+                        (
+                            $item['route'] === 'client.products' &&
+                            (
+                                ($currentType === 'bathroom' && ($item['params']['type'] ?? null) === 'bathroom') ||
+                                ($currentType === 'kitchen' && ($item['params']['type'] ?? null) === 'kitchen') ||
+                                ($currentType === null && !isset($item['params']['type']))
+                            )
+                        )
+                        || ($item['route'] === 'client.projects' && (request()->routeIs('client.projects') || request()->routeIs('client.project_detail')))
+                        || ($item['route'] === 'client.news' && (request()->routeIs('client.news') || request()->routeIs('client.article_detail')));
                 @endphp
                 <li>
-                    <a class="{{ $isActive ? 'active' : '' }}" href="{{ route($item['route']) }}">{{ $item['label'] }}</a>
+                    <a class="{{ $isActive ? 'active' : '' }}" href="{{ route($item['route'], $item['params'] ?? []) }}">{{ $item['label'] }}</a>
                     @if (!empty($item['children']))
                         <ul class="nav-dropdown">
                             @foreach ($item['children'] as $child)
@@ -90,7 +117,7 @@
                 @foreach ($navItems as $item)
                     <li class="mobile-nav__item">
                         <div class="mobile-nav__link-row">
-                            <a href="{{ route($item['route']) }}">{{ $item['label'] }}</a>
+                            <a href="{{ route($item['route'], $item['params'] ?? []) }}">{{ $item['label'] }}</a>
                             @if (!empty($item['children']))
                                 <button type="button" class="mobile-nav__toggle" data-mobile-submenu-toggle aria-expanded="false" aria-label="Mở {{ $item['label'] }}">
                                     <i class="bi bi-chevron-down"></i>

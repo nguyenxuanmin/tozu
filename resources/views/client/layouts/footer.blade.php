@@ -17,8 +17,8 @@
                 <h2>Phòng tắm</h2>
                 @if (count($categories))
                     <ul class="footer-links">
-                        @foreach ($categories->where('type', 'tam') as $category)
-                            <li><a href="{{ route('client.products', ['category' => $category->slug]) }}">{{$category->name}}</a></li>
+                        @foreach ($categories->where('type', 'bathroom') as $category)
+                            <li><a href="{{ route('client.products', ['type' => 'bathroom','category' => $category->slug]) }}">{{$category->name}}</a></li>
                         @endforeach
                     </ul>
                 @endif
@@ -28,8 +28,8 @@
                 <h2>Phòng bếp</h2>
                 @if (count($categories))
                     <ul class="footer-links">
-                        @foreach ($categories->where('type', 'bep') as $category)
-                            <li><a href="{{ route('client.products', ['category' => $category->slug]) }}">{{$category->name}}</a></li>
+                        @foreach ($categories->where('type', 'kitchen') as $category)
+                            <li><a href="{{ route('client.products', ['type' => 'kitchen','category' => $category->slug]) }}">{{$category->name}}</a></li>
                         @endforeach
                     </ul>
                 @endif

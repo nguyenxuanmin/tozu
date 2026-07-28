@@ -33,8 +33,8 @@
                                 <div class="mb-3">
                                     <label class="form-label">Nhóm</label>
                                     <select class="form-select" name="type">
-                                        <option @if((isset($category)) && ($category->type == 'tam') || !isset($category)) selected @endif value="tam">Phòng tắm</option>
-                                        <option @if((isset($category)) && ($category->type == 'bep')) selected @endif value="bep">Phòng bếp</option>
+                                        <option @if((isset($category)) && ($category->type == 'bathroom') || !isset($category)) selected @endif value="bathroom">Phòng tắm</option>
+                                        <option @if((isset($category)) && ($category->type == 'kitchen')) selected @endif value="kitchen">Phòng bếp</option>
                                 </select>
                                 </div>
                             </div>
