@@ -97,6 +97,7 @@ class ProductController extends Controller
                 $productImageDraft->save();
             }
         }
+        $product->load(['productImageDrafts', 'productDetailDrafts']);
         $productImages = $product->productImageDrafts;
         $productDetails = $product->productDetailDrafts;
         
