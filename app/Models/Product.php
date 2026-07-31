@@ -24,4 +24,18 @@ class Product extends Model
             ->orderBy('sort_order')
             ->orderBy('created_at');
     }
+
+    public function productDetailDrafts()
+    {
+        return $this->hasMany(ProductDetailDraft::class)
+            ->orderBy('sort_order')
+            ->orderBy('created_at');
+    }
+
+    public function productImageDrafts()
+    {
+        return $this->hasMany(ProductImageDraft::class)
+            ->orderBy('sort_order')
+            ->orderBy('created_at');
+    }
 }

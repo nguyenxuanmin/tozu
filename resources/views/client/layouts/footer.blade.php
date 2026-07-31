@@ -53,4 +53,16 @@
     <a class="floating-cart" href="{{ route('client.cart') }}" aria-label="Giỏ hàng">
         <i class="bi bi-cart3"></i><span data-cart-count>0</span>
     </a>
+    <a class="floating-tiktok" href="https://www.tiktok.com/@omori_thietbibep" target="_blank" title="Tiktok">
+        <i class="bi bi-tiktok"></i>
+    </a>
+    <a class="floating-facebook" href="https://www.facebook.com/profile.php?id=100082810973141" target="_blank" title="Facebook">
+        <i class="bi bi-facebook"></i>
+    </a>
+    <a class="floating-youtube" href="https://www.youtube.com/@omoritv2319" target="_blank" title="youtube">
+        <i class="bi bi-youtube"></i>
+    </a>
+    <a class="floating-hotline" href="tel:{{$company->hotline}}" target="_blank" title="hotline: {{$company->hotline}}">
+        <i class="bi bi-telephone"></i>
+    </a>
 </footer>

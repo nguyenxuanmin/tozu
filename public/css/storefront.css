@@ -546,9 +546,16 @@ main {
 .mobile-nav__children a:hover {
     color: var(--gold);
 }
-
 .my-slider{
     position: relative;
+}
+.my-product{
+    position: relative;
+    margin: 0 -8px;
+}
+
+.product-slider{
+    padding: 0 8px;
 }
 .item-slider{
     width: 100%;
@@ -559,7 +566,26 @@ main {
     width: 100%;
     object-fit: cover;
 }
-.slick-arrow{
+.my-product .slick-arrow{
+    position: absolute;
+    top: -60px;
+    z-index: 2;
+    color: var(--ink);
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    font-size: 12px;
+    text-align: center;
+    border: 1px solid var(--line);
+}
+.my-product .slick-prev{
+    right: 140px;
+}
+.my-product .slick-next{
+    right: 100px;
+}
+.my-slider .slick-arrow{
     position: absolute;
     top: 40%;
     transform: translateY(-50%);
@@ -574,10 +600,10 @@ main {
     background: rgba(0, 0, 0, 0.3);
     cursor: pointer;
 }
-.slick-prev{
+.my-slider .slick-prev{
     left: 15px;
 }
-.slick-next{
+.my-slider .slick-next{
     right: 15px;
 }
 .my-slider .slick-arrow{
@@ -604,8 +630,8 @@ main {
 
 .category-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
 }
 
 .category-grid a {
@@ -627,7 +653,7 @@ main {
 .product-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 24px;
+    gap: 16px;
 }
 
 .product-card {
@@ -1444,14 +1470,17 @@ main {
     margin: 0;
     color: rgba(255, 255, 255, 1);
 }
-
+.floating-hotline,
+.floating-tiktok,
+.floating-facebook,
+.floating-youtube,
 .floating-cart,
 .back-to-top {
     position: fixed;
-    right: 20px;
+    right: 10px;
     z-index: 45;
-    width: 46px;
-    height: 46px;
+    width: 45px;
+    height: 45px;
     display: grid;
     place-items: center;
     border-radius: 50%;
@@ -1460,8 +1489,24 @@ main {
     box-shadow: var(--shadow);
 }
 
+.floating-hotline{
+    bottom: 295px;
+}
+
+.floating-tiktok{
+    bottom: 240px;
+}
+
+.floating-facebook{
+    bottom: 185px;
+}
+
+.floating-youtube{
+    bottom: 130px;
+}
+
 .floating-cart {
-    bottom: 82px;
+    bottom: 75px;
 }
 
 .floating-cart span {
@@ -1555,7 +1600,6 @@ main {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .category-grid,
     .footer-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -1646,8 +1690,27 @@ main {
 }
 
 @media (max-width: 560px) {
+    .my-product .slick-arrow{
+        top: -70px;
+    }
+    .my-product .slick-prev{
+        right: 52px;
+    }
+    .my-product .slick-next{
+        right: 12px;
+    }
     .wrap-content {
         width: min(100% - 24px, 1200px);
+    }
+    .product-grid{
+        gap: 10px
+    }
+    .my-product{
+        margin: 0 -5px;
+    }
+
+    .product-slider{
+        padding: 0 5px;
     }
 
     main{
@@ -1662,7 +1725,6 @@ main {
         display: block;
     }
 
-    .product-grid,
     .featured-products,
     .article-grid,
     .category-grid,

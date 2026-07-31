@@ -9,7 +9,9 @@ use App\Services\AdminService;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\ProductImage;
+use App\Models\ProductImageDraft;
 use App\Models\ProductDetail;
+use App\Models\ProductDetailDraft;
 
 class ProductController extends Controller
 {
@@ -42,26 +44,69 @@ class ProductController extends Controller
         $action = "edit";
         $product = Product::with(['productImages','productDetails'])->find($id);
         $categories = Category::orderBy('name','asc')->get();
+        $productImages = $product->productImages;
+        $productDetails = $product->productDetails;
         return view('admin.product.main',[
             'titlePage' => $titlePage,
             'action' => $action,
             'product' => $product,
-            'categories' => $categories
+            'categories' => $categories,
+            'productImages' => $productImages,
+            'productDetails' => $productDetails
         ]);
     }
 
     public function copy($id){
         $titlePage = "Thêm sản phẩm";
         $action = "copy";
-        $product = Product::with(['productImages'])->find($id);
+        $product = Product::with(['productImages','productDetails','productDetailDrafts','productImageDrafts'])->find($id);
         $product->code = $product->code . ' Copy';
         $product->name = $product->name . ' Copy';
         $categories = Category::orderBy('name','asc')->get();
+        
+        if($product->productDetailDrafts->isEmpty()){
+            foreach ($product->productDetails as $item) {
+                $productDetailDraft = new ProductDetailDraft(); 
+                $productDetailDraft->sort_order = $item->sort_order;
+                $productDetailDraft->title = $item->title;
+                $productDetailDraft->description = $item->description;
+                $productDetailDraft->product_id = $item->product_id;
+                $productDetailDraft->save();
+            }
+        }
+
+        if($product->productImageDrafts->isEmpty()){
+            foreach ($product->productImages as $item) {
+                if (app()->environment('local')) {
+                    $uploadDir = public_path('storage/products/');
+                } else {
+                    $uploadDir = rtrim(env('SHARED_UPLOAD_PATH'), '/') . '/products/';
+                }
+                $oldPath = $uploadDir . $item->image;
+                $extension = pathinfo($item->image, PATHINFO_EXTENSION);
+                $nameImage = pathinfo($item->image, PATHINFO_FILENAME);
+                $newImage = 'copy_' . $nameImage . '.' . $extension;
+                $newPath = $uploadDir . $newImage;
+                if (file_exists($oldPath)) {
+                    copy($oldPath, $newPath);
+                }
+                $productImageDraft = new ProductImageDraft();
+                $productImageDraft->sort_order = $item->sort_order;
+                $productImageDraft->image = $newImage;
+                $productImageDraft->product_id = $item->product_id;
+                $productImageDraft->save();
+            }
+        }
+        $productImages = $product->productImageDrafts;
+        $productDetails = $product->productDetailDrafts;
+        
         return view('admin.product.main',[
             'titlePage' => $titlePage,
             'action' => $action,
             'product' => $product,
-            'categories' => $categories
+            'categories' => $categories,
+            'productImages' => $productImages,
+            'productDetails' => $productDetails
         ]);
     }
 
@@ -83,10 +128,10 @@ class ProductController extends Controller
         $sttProductImages = $request->input('sttProductImage');
         $productImages = $request->file('productImage');
         $countProductDetail = $request->countProductDetail;
-        $sttProductDetails = $request->input('sttProductDetail');
         $idProductDetails = $request->input('idProductDetail');
         $titleProductDetails = $request->input('titleProductDetail');
         $descProductDetails = $request->input('descProductDetail');
+        $isFeatured =  $request->has('is_featured');
         
         if (empty($code)) {
             return response()->json([
@@ -154,7 +199,8 @@ class ProductController extends Controller
                 }
                 $oldPath = $uploadDir . $productCopy->image;
                 $extension = pathinfo($productCopy->image, PATHINFO_EXTENSION);
-                $newImage = 'copy_' . $productCopy->image . '.' . $extension;
+                $nameImage = pathinfo($productCopy->image, PATHINFO_FILENAME);
+                $newImage = 'copy_' . $nameImage . '.' . $extension;
                 $newPath = $uploadDir . $newImage;
                 if (file_exists($oldPath)) {
                     copy($oldPath, $newPath);
@@ -191,12 +237,19 @@ class ProductController extends Controller
         $product->image = $image;
         $product->price = $price;
         $product->discount = $discount;
+        $product->is_featured = $isFeatured;
         $product->save();
         
         if (isset($idProductImages)) {
             foreach ($idProductImages as $key => $item) {
                 if (isset($item)) {
-                    $fileProductImage = ProductImage::find($item);
+                    if ($action == 'copy') {
+                        $productImageDraft = ProductImageDraft::find($item);
+                        $fileProductImage = new ProductImage();
+                        $fileProductImage->image = $productImageDraft->image;
+                    } else {
+                        $fileProductImage = ProductImage::find($item);
+                    }
                 }else{
                     $fileProductImage = new ProductImage();
                     $file = $productImages[$key];
@@ -224,24 +277,33 @@ class ProductController extends Controller
             }
         }
 
+        $sttProductDetail = 0;
         for ($i=0; $i < $countProductDetail; $i++) {
-            $sttProductDetail = trim($sttProductDetails[$i]);
             $titleProductDetail = trim($titleProductDetails[$i]);
             $descProductDetail = trim($descProductDetails[$i]);
             $idProductDetail = $idProductDetails[$i];
             if (!empty($titleProductDetail) && !empty($descProductDetail)) {
+                $sttProductDetail += 1;
                 if (!empty($idProductDetail)) {
-                    $productDetail = ProductDetail::find($idProductDetail);
+                    if ($action == 'copy') {
+                        $productDetail = new ProductDetail();
+                    } else {
+                        $productDetail = ProductDetail::find($idProductDetail);
+                    }
                 }else{
                     $productDetail = new ProductDetail();
                 }
-
                 $productDetail->sort_order = $sttProductDetail;
                 $productDetail->title = $titleProductDetail;
                 $productDetail->description = $descProductDetail;
                 $productDetail->product_id = $product->id;
                 $productDetail->save();
             }
+        }
+
+        if ($action == 'copy') {
+            ProductDetailDraft::where('product_id',$request->id)->delete();
+            ProductImageDraft::where('product_id',$request->id)->delete();
         }
 
         return response()->json([
@@ -291,7 +353,11 @@ class ProductController extends Controller
     }
 
     public function deleteProductImage(Request $request){
-        $productImage = ProductImage::find($request->id);
+        if ($request->action == 'copy') {
+            $productImage = ProductImageDraft::find($request->id);
+        } else {
+            $productImage = ProductImage::find($request->id);
+        }
         if (app()->environment('local')) {
             $imagePath = public_path('storage/products/' . $productImage->image);
         } else {

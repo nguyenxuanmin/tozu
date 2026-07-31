@@ -38,20 +38,20 @@ class StorefrontController extends Controller
     {
         $sliders = Slider::orderBy('created_at','desc')->limit(4)->get();
         $about = About::first();
-        $categories = Category::orderBy('created_at','desc')->limit(4)->get();
         $products = Product::with('category')->orderBy('created_at','desc')->limit(8)->get();
+        $featuredproducts = Product::with('category')->where('is_featured', true)->orderBy('created_at','desc')->limit(8)->get();
         $projects = Project::orderBy('created_at','desc')->limit(4)->get();
         $articles = Article::orderBy('created_at','desc')->limit(3)->get();
         return view('client.pages.home', [
             'sliders' => $sliders,
             'about' => $about,
-            'categories' => $categories,
             'products' => $products,
             'projects' => $projects,
             'articles' => $articles,
             'titleSeo' => $this->titleSeo . ' | Trang chủ',
             'descSeo' => $this->descSeo,
             'imageSeo' => $this->imageSeo,
+            'featuredproducts' => $featuredproducts,
         ]);
     }
 

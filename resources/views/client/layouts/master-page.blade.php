@@ -55,6 +55,34 @@
                     autoplaySpeed: 3000
                 });
             }
+
+            if ($('.my-product').length) {
+                $(".my-product").slick({
+                    slidesToShow: 4,
+                    slidesToScroll: 1,
+                    nextArrow:
+                        '<div class="slick-arrow slick-next"><i class="bi bi-chevron-right" aria-hidden="true"></i></div>',
+                    prevArrow:
+                        '<div class="slick-arrow slick-prev"><i class="bi bi-chevron-left" aria-hidden="true"></i></div>',
+                    autoplay: true,
+                    arrows: true,
+                    autoplaySpeed: 5000,
+                    responsive: [
+                        {
+                        breakpoint: 1026,
+                            settings: {
+                                slidesToShow: 3
+                            }
+                        },
+                        {
+                        breakpoint: 992,
+                            settings: {
+                                slidesToShow: 2
+                            }
+                        }
+                    ]
+                });
+            }
         });
 
         let urlSubscriberSubmit = $('#subscriberForm').data('url-submit');

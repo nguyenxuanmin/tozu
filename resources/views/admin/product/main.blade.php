@@ -4,6 +4,40 @@
     {{$titlePage}}
 @endsection
 
+@section('style')
+    <style>
+        .fa-grip{
+            cursor: pointer;
+        }
+        .list-image{
+            position: relative;
+            width: 100px;
+        }
+        .list-image img{
+            width: 100%;
+            height: auto;
+            border: 1px solid #ccc;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+        .list-image i{
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            font-size: 18px;
+            color: #fff;
+            background: red;
+            border-radius: 50%;
+            cursor: pointer;
+            width: 25px;
+            height: 25px;
+            line-height: 25px;
+            text-align: center;
+        }
+    </style>
+@endsection
+
 @section('content')
     <div class="app-content-header">
         <div class="container-fluid">
@@ -34,6 +68,10 @@
                                     <label class="form-label">Tên sản phẩm</label>
                                     <input type="text" class="form-control" name="name" value="@if (isset($product)){{$product->name}}@endif">
                                 </div>
+                                <div class="mb-3 form-check">
+                                    <input type="checkbox" class="form-check-input" name="is_featured" value="1" @if (isset($product) && $product->is_featured == true) checked @endif>
+                                    <label class="form-label">Nổi bật</label>
+                                </div>
                                 <div class="mb-3">
                                     <label class="form-label">Hình ảnh sản phẩm <font style="color: red;">(500 x 500)</font></label>
                                     <input type="file" class="form-control mb-3" name="image" id="imageUpload" accept="image/*">
@@ -47,12 +85,12 @@
                                     <div id="previewImageUploads"></div>
                                 </div>
                                 <div class="mb-3">
-                                    @if (isset($product) && $action != 'copy')
+                                    @if (isset($product))
                                         <div class="d-flex flex-wrap justify-content-start align-items-start gap-2">
-                                            @foreach ($product->productImages as $key => $item)
+                                            @foreach ($productImages as $key => $item)
                                                 <div class="list-image">
                                                     <img src="{{ asset(config('app.upload_url') . '/products/' . basename($item->image)) }}" alt="{{$product->name}}">
-                                                    <i class="fa-solid fa-xmark" onclick="deletePhoto({{$item->id}},'{{route('delete_product_image')}}')"></i>
+                                                    <i class="fa-solid fa-xmark" onclick="deletePhoto({{$item->id}},'{{route('delete_product_image')}}','{{$action}}')"></i>
                                                     <input type="number" class="form-control stt" name="sttProductImage[]" value="@if($item->sort_order > 0){{$item->sort_order}}@else{{$key + 1}}@endif" min="1">
                                                     <input type="hidden" class="form-control" name="idProductImage[]" value="{{$item->id}}">
                                                 </div>
@@ -92,25 +130,21 @@
                                                 <div class="text-end"><a href="javascript:void(0);" onclick="addColumn();" class="btn btn-success">Thêm thông số</a></div>
                                             </div>
                                             <div class="card-body">
-                                                <div id="productDetailRows">
-                                                    <div class="row mb-2 product-detail-row">
-                                                        <div class="col-2">
-                                                            <label class="form-label">Số thứ tự</label>
-                                                        </div>
-                                                        <div class="col-4">
-                                                            <label class="form-label">Thông số</label>
-                                                        </div>
-                                                        <div class="col-5">
-                                                            <label class="form-label">Chi tiết</label>
-                                                        </div>
-                                                        <div class="col-1"></div>
+                                                <div class="row mb-2 product-detail-header">
+                                                    <div class="col-1"></div>
+                                                    <div class="col-5">
+                                                        <label class="form-label">Thông số</label>
                                                     </div>
-                                                    @if (!isset($product) || (isset($product) && count($product->productDetails) <= 0) || $action == 'copy')
+                                                    <div class="col-5">
+                                                        <label class="form-label">Chi tiết</label>
+                                                    </div>
+                                                    <div class="col-1"></div>
+                                                </div>
+                                                <div id="productDetailRows">
+                                                    @if (!isset($product) || (isset($product) && count($productDetails) <= 0))
                                                         <div class="row mb-2 product-detail-row">
-                                                            <div class="col-2">
-                                                                <input type="number" class="form-control stt" name="sttProductDetail[]" value="1" min='1'>
-                                                            </div>
-                                                            <div class="col-4">
+                                                            <div class="col-1 text-center"><i class="fa-solid fa-grip drag-handle"></i></div>
+                                                            <div class="col-5">
                                                                 <input type="text" class="form-control" name="titleProductDetail[]" value="">
                                                             </div>
                                                             <div class="col-5">
@@ -121,19 +155,17 @@
                                                             </div>
                                                         </div>
                                                     @else
-                                                        @foreach ($product->productDetails as $key => $item)
+                                                        @foreach ($productDetails as $key => $item)
                                                             <div class="row mb-2 product-detail-row">
-                                                                <div class="col-2">
-                                                                    <input type="number" class="form-control stt" name="sttProductDetail[]" value="@if($item->sort_order > 0){{$item->sort_order}}@else{{$key + 1}}@endif" min='1'>
-                                                                </div>
-                                                                <div class="col-4">
+                                                                <div class="col-1 text-center"><i class="fa-solid fa-grip drag-handle"></i></div>
+                                                                <div class="col-5">
                                                                     <input type="text" class="form-control" name="titleProductDetail[]" value="{{$item->title}}">
                                                                 </div>
                                                                 <div class="col-5">
                                                                     <input type="text" class="form-control" name="descProductDetail[]" value="{{$item->description}}">
                                                                 </div>
                                                                 <div class="col-1">
-                                                                    <a href="javascript:void(0);" class="btn btn-outline-danger" title="Xóa" onclick="deleteItem({{$item->id}},'thông số kỹ thuật','{{route('delete_product_detail')}}');"><i class="fa-solid fa-trash"></i></a>
+                                                                    <a href="javascript:void(0);" class="btn btn-outline-danger" title="Xóa" onclick="deleteItem({{$item->id}},'thông số kỹ thuật','{{route('delete_product_detail')}}','{{$action}}');"><i class="fa-solid fa-trash"></i></a>
                                                                     <input type="hidden" name="idProductDetail[]" value="{{$item->id}}">
                                                                 </div>
                                                             </div>
@@ -162,8 +194,8 @@
                     </div>  
                     <input type="hidden" name="action" value="{{$action}}">
                     <input type="hidden" name="id" value="@if (isset($product)){{$product->id}}@endif">
-                    <input type="hidden" name="countProductDetail" id="countProductDetail" value="@if(isset($product) && count($product->productDetails) > 0 && $action != 'copy'){{count($product->productDetails)}}@else{{1}}@endif">
-                    <input type="hidden" name="countProductImage" id="countProductImage" value="@if(isset($product) && count($product->productImages) > 0 && $action != 'copy'){{count($product->productImages)}}@else{{0}}@endif">
+                    <input type="hidden" name="countProductDetail" id="countProductDetail" value="@if(isset($product) && count($productDetails) > 0){{count($productDetails)}}@else{{1}}@endif">
+                    <input type="hidden" name="countProductImage" id="countProductImage" value="@if(isset($product) && count($productImages) > 0){{count($productImages)}}@else{{0}}@endif">
                 </form>
             </div>
         </div>
@@ -179,10 +211,8 @@
             const row = document.createElement('div');
             row.className = 'row mb-2 product-detail-row';
             row.innerHTML = `
-                <div class="col-2">
-                    <input type="number" class="form-control stt" name="sttProductDetail[]" value="${countProductDetail}" min='1'>
-                </div>
-                <div class="col-4">
+                <div class="col-1 text-center"><i class="fa-solid fa-grip drag-handle"></i></div>
+                <div class="col-5">
                     <input type="text" class="form-control" name="titleProductDetail[]" value="">
                 </div>
                 <div class="col-5">
@@ -196,6 +226,12 @@
             container.appendChild(row);
             document.getElementById('countProductDetail').value = countProductDetail;
         }
+
+        new Sortable(document.getElementById('productDetailRows'), {
+            animation: 150,
+            handle: '.drag-handle',
+            draggable: '.product-detail-row'
+        });
 
         $(document).on('blur', '.stt', function () {
             let value = parseInt($(this).val(), 10);

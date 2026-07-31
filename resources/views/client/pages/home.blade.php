@@ -35,15 +35,33 @@
         </section>
     @endif
     
-    @if (count($categories))
-        <section class="category-strip">
-            <div class="wrap-content category-grid">
-                @foreach ($categories as $category)
-                    <a href="{{ route('client.products', ['category' => $category['slug']]) }}">
-                        <span>{{ $category['name'] }}</span>
-                        <i class="bi bi-arrow-up-right"></i>
-                    </a>
-                @endforeach
+    <section class="category-strip">
+        <div class="wrap-content category-grid">
+            <a href="{{ route('client.products', ['type' => 'bathroom']) }}">
+                <span>Thiết bị phòng tắm</span>
+                <i class="bi bi-arrow-up-right"></i>
+            </a>
+             <a href="{{ route('client.products', ['type' => 'kitchen']) }}">
+                <span>Thiết bị phòng bếp</span>
+                <i class="bi bi-arrow-up-right"></i>
+            </a>
+        </div>
+    </section>
+
+    @if (count($featuredproducts))
+        <section class="section-space">
+            <div class="wrap-content">
+                <div class="section-heading">
+                    <h2>Sản phẩm nổi bật</h2>
+                    <a href="{{ route('client.products') }}">Xem tất cả</a>
+                </div>
+                <div class="my-product">
+                    @foreach ($featuredproducts as $product)
+                        <div class="product-slider">
+                            @include('client.partials.product-card', ['product' => $product])
+                        </div>
+                    @endforeach
+                </div>
             </div>
         </section>
     @endif

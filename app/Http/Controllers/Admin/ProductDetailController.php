@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\ProductDetail;
+use App\Models\ProductDetailDraft;
 
 class ProductDetailController extends Controller
 {
@@ -63,7 +64,11 @@ class ProductDetailController extends Controller
     }
 
     public function delete(Request $request){
-        $productDetail = ProductDetail::find($request->id);
+        if ($request->action == 'copy') {
+            $productDetail = ProductDetailDraft::find($request->id);
+        } else {
+            $productDetail = ProductDetail::find($request->id);
+        }
         $productDetail->delete();
 
         return response()->json([

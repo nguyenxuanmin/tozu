@@ -17,34 +17,7 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/apexcharts@3.37.1/dist/apexcharts.css" integrity="sha256-4MX+61mt9NVvvuPjUWdUdyfZfxSB1/Rf9WtqRHgG5S0=" crossorigin="anonymous"/>
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/summernote@0.9.1/dist/summernote-bs5.min.js"></script>
-        <style>
-            .list-image{
-                position: relative;
-                width: 100px;
-            }
-            .list-image img{
-                width: 100%;
-                height: auto;
-                border: 1px solid #ccc;
-                object-fit: cover;
-                border-radius: 5px;
-                margin-bottom: 5px;
-            }
-            .list-image i{
-                position: absolute;
-                top: 5px;
-                right: 5px;
-                font-size: 18px;
-                color: #fff;
-                background: red;
-                border-radius: 50%;
-                cursor: pointer;
-                width: 25px;
-                height: 25px;
-                line-height: 25px;
-                text-align: center;
-            }
-        </style>
+        @yield('style')
     </head>
     <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
         <div class="app-wrapper">
@@ -59,6 +32,7 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
         <script src="{{asset('js/admin.js')}}"></script>
         @yield('scripts')
         <script>
@@ -182,7 +156,7 @@
                 }
             });
 
-            function deleteItem(id,transaction,url){
+            function deleteItem(id,transaction,url,action = null){
                 Swal.fire({
                     text: 'Bạn có muốn xóa '+transaction+'?',
                     icon: 'warning',
@@ -197,7 +171,7 @@
                                 'X-CSRF-TOKEN': csrfToken
                             },
                             type: 'POST',
-                            data: {id: id},
+                            data: {id: id, action: action},
                             success: function(response) {
                                 Swal.fire({
                                     text: "Xóa thành công!",
@@ -216,7 +190,7 @@
                 });
             }
 
-            function deletePhoto(id,url) {
+            function deletePhoto(id,url,action = null) {
                 Swal.fire({
                     text: 'Bạn có muốn xóa hình ảnh này?',
                     icon: 'warning',
@@ -231,7 +205,7 @@
                                 'X-CSRF-TOKEN': csrfToken
                             },
                             type: 'POST',
-                            data: {id: id},
+                            data: {id: id, action: action},
                             success: function(response) {
                                 Swal.fire({
                                     text: "Xóa thành công!",
