@@ -34,9 +34,7 @@
 
             <aside class="contact-panel">
                 <h2>Thông tin liên hệ</h2>
-                <p><i class="bi bi-geo-alt"></i>{{$company->address }}</p>
                 <p><i class="bi bi-telephone"></i>{{ $company->hotline }}</p>
-                <p><i class="bi bi-envelope"></i>{{ $company->email }}</p>
             </aside>
         </div>
     </section>

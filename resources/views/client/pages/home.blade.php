@@ -49,11 +49,10 @@
     </section>
 
     @if (count($featuredproducts))
-        <section class="section-space">
+        <section class="section-space section-featured-product">
             <div class="wrap-content">
                 <div class="section-heading">
                     <h2>Sản phẩm nổi bật</h2>
-                    <a href="{{ route('client.products') }}">Xem tất cả</a>
                 </div>
                 <div class="my-product">
                     @foreach ($featuredproducts as $product)
@@ -71,7 +70,6 @@
             <div class="wrap-content">
                 <div class="section-heading">
                     <h2>Sản phẩm mới</h2>
-                    <a href="{{ route('client.products') }}">Xem tất cả</a>
                 </div>
                 <div class="product-grid">
                     @foreach ($products as $product)
@@ -84,11 +82,9 @@
     
     @if (count($projects))
         <section class="featured-band section-space">
-            <div class="wrap-content featured-layout">
-                <div class="featured-copy">
-                    <p class="section-eyebrow">Dự án tiêu biểu</p>
-                    <h2>Những công trình được tạo nên từ sự bền vững, tinh tế và đúng nhu cầu sử dụng.</h2>
-                    <p>Mỗi dự án mang đến giải pháp thiết kế hài hòa giữa thẩm mỹ, độ bền và trải nghiệm sử dụng lâu dài cho không gian sống và làm việc.</p>
+            <div class="wrap-content">
+                <div class="section-heading">
+                    <h2>Dự án nổi bật</h2>
                 </div>
                 <div class="featured-projects">
                     @foreach ($projects as $project)
@@ -104,7 +100,6 @@
             <div class="wrap-content">
                 <div class="section-heading">
                     <h2>Tin tức nổi bật</h2>
-                    <a href="{{ route('client.news') }}">Xem tin tức</a>
                 </div>
                 <div class="article-grid">
                     @foreach ($articles as $article)
