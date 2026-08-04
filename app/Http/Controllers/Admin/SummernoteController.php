@@ -17,7 +17,7 @@ class SummernoteController extends Controller
     public function upload(Request $request){
         if(isset($_FILES["file"])) {
             $file = $_FILES["file"];
-            $messageError = $this->adminService->generateImage($file,'summernote');
+            $messageError = $this->adminService->generateImage($file,'summernotes');
             if($messageError != ""){
                 return response()->json([
                     'success' => false,
@@ -25,9 +25,9 @@ class SummernoteController extends Controller
                 ]);
             }else{
                 if (app()->environment('local')) {
-                    $imagePath = public_path('storage/summernote/' . $file["name"]);
+                    $imagePath = public_path('storage/summernotes/' . $file["name"]);
                 } else {
-                    $imagePath = rtrim(env('SHARED_UPLOAD_PATH'), '/') . '/summernote/' . $file["name"];
+                    $imagePath = rtrim(env('SHARED_UPLOAD_PATH'), '/') . '/summernotes/' . $file["name"];
                 }
                 return response()->json([
                     'success' => true,
