@@ -51,7 +51,7 @@
                 <tbody>
                     @if (count($orders) == 0)
                         <tr>
-                            <td valign="middle" class="text-center" colspan="7">Không có dữ liệu</td>
+                            <td valign="middle" class="text-center" colspan="8">Không có dữ liệu</td>
                         </tr>
                     @endif
                     @foreach ($orders as $key => $order)

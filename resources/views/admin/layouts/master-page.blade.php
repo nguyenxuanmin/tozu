@@ -56,7 +56,44 @@
                             ['insert', ['link', 'picture', 'video']],
                             ['view', ['fullscreen', 'codeview', 'help']]
                         ],
+                        callbacks:{
+                            onImageUpload: function(files) {
+                                for (const file of files) {
+                                    uploadSummernote(file, this);
+                                }
+                            }
+                        },
                     });
+
+                    function uploadSummernote(file, editor){
+                        let formData = new FormData();
+                        formData.append('file', file);
+                        $.ajax({
+                            url: "{{route('upload_image')}}",
+                            headers: {
+                                'X-CSRF-TOKEN': csrfToken
+                            },
+                            type: 'POST',
+                            data: formData,
+                            contentType: false,
+                            processData: false, 
+                            success: function(response) {
+                                if (response.success == true) {
+                                    $(editor).summernote('insertImage', response.url);
+                                }else{
+                                    Swal.fire({
+                                        text: response.message,
+                                        icon: "error",
+                                        showConfirmButton: false,
+                                        timer: 2000
+                                    });
+                                }
+                            },
+                            error: function(xhr) {
+                                console.log(xhr);
+                            }
+                        });
+                    }
                 }
 
                 if ($('.currency-input').length) {

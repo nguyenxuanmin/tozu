@@ -18,6 +18,7 @@ use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\ContactController;
 use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\SummernoteController;
 use App\Http\Controllers\Admin\SubscriberController;
 use App\Http\Controllers\Client\StorefrontController;
 
@@ -83,6 +84,8 @@ Route::group(['middleware' => [SystemAuth::class]], function () {
         // Company
         Route::get('/company', [CompanyController::class, 'show'])->name('company');
         Route::post('/company', [CompanyController::class, 'save'])->name('save_company');
+        // Summernote
+        Route::post('/upload-image', [SummernoteController::class, 'upload'])->name('upload_image');
     });
     Route::group(['middleware' => [LoginAuth::class]], function () {
         Route::get('/admin/login', function () {return view('admin.login');})->name('login');
