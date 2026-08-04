@@ -207,6 +207,13 @@ class StorefrontController extends Controller
         $total = $request->total;
         $cart_items = json_decode($request->cart_items);
 
+        if (empty($cart_items)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Giỏ hàng không được để trống.'
+            ]);
+        }
+
         if (empty($name)) {
             return response()->json([
                 'success' => false,
