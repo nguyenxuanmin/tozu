@@ -24,7 +24,11 @@ class SummernoteController extends Controller
                     'message' => $messageError
                 ]);
             }else{
-                $imagePath = asset('storage/summernote/' . $file["name"]);
+                if (app()->environment('local')) {
+                    $imagePath = public_path('storage/summernote/' . $file["name"]);
+                } else {
+                    $imagePath = rtrim(env('SHARED_UPLOAD_PATH'), '/') . '/summernote/' . $file["name"];
+                }
                 return response()->json([
                     'success' => true,
                     'url' => $imagePath
